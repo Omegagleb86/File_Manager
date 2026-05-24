@@ -2,7 +2,7 @@
 
 Учебный проект настольного файлового менеджера на Java. Приложение предназначено для просмотра файлов и папок, навигации по файловой системе и выполнения основных операций: создание, копирование, перемещение, переименование, удаление и открытие файлов.
 
-Проект проектируется как JavaFX-приложение с FXML-разметкой, MVC-архитектурой и CSS-оформлением. Для стилизации учитывается готовый файл `tailwind-utilities.css`, который находится в корне текущей папки проекта.
+Проект проектируется как JavaFX-приложение с FXML-разметкой, MVC-архитектурой и CSS-оформлением. Для стилизации используется файл `tailwind-utilities.css`, который лежит в папке исходников стилей.
 
 ## Назначение
 
@@ -37,10 +37,10 @@
 
 ## Файл `tailwind-utilities.css`
 
-В проекте уже есть файл:
+В проекте есть файл:
 
 ```text
-tailwind-utilities.css
+src/main/styles/tailwind-utilities.css
 ```
 
 Он содержит Tailwind-подобные CSS-утилиты, адаптированные под JavaFX-свойства `-fx-*`.
@@ -60,17 +60,17 @@ tailwind-utilities.css
 - `Interactivity Utilities`;
 - `SVG Utilities`.
 
-Для корректной структуры JavaFX-проекта этот файл лучше поместить в ресурсы:
+Рядом с ним находится `style.css`, где описываются говорящие классы через `@apply`:
 
 ```text
-src/main/resources/com/filemanager/styles/tailwind-utilities.css
+src/main/styles/style.css
 ```
 
-После этого его можно подключить при запуске приложения:
+JavaFX подключает не эти исходники, а сгенерированный файл из `target/generated-resources`:
 
 ```java
 scene.getStylesheets().add(
-        Main.class.getResource("/com/filemanager/styles/tailwind-utilities.css").toExternalForm()
+        Main.class.getResource("/com/filemanager/styles/final_style.css").toExternalForm()
 );
 ```
 
@@ -109,7 +109,16 @@ file-manager/
 ├── pom.xml
 ├── README.md
 ├── src/
+│   ├── build/
+│   │   └── java/
+│   │       └── com/
+│   │           └── filemanager/
+│   │               └── build/
+│   │                   └── TailwindApplyPreprocessor.java
 │   └── main/
+│       ├── styles/
+│       │   ├── tailwind-utilities.css
+│       │   └── style.css
 │       ├── java/
 │       │   ├── module-info.java
 │       │   └── com/
@@ -133,8 +142,12 @@ file-manager/
 │               └── filemanager/
 │                   ├── view/
 │                   │   └── main-view.fxml
-│                   └── styles/
-│                       └── tailwind-utilities.css
+├── target/
+│   └── generated-resources/
+│       └── com/
+│           └── filemanager/
+│               └── styles/
+│                   └── final_style.css
 ```
 
 ## Основные модули
@@ -358,20 +371,20 @@ public class Main extends Application {
 Так как в JavaFX CSS нельзя сделать один CSS-класс наследником другого CSS-класса, для проекта добавлен Java-препроцессор:
 
 ```text
-TailwindApplyPreprocessor.java
+src/build/java/com/filemanager/build/TailwindApplyPreprocessor.java
 ```
 
 Он читает:
 
 ```text
-tailwind-utilities.css
-style.css
+src/main/styles/tailwind-utilities.css
+src/main/styles/style.css
 ```
 
 И создаёт итоговый файл:
 
 ```text
-build/final_style.css
+target/generated-resources/com/filemanager/styles/final_style.css
 ```
 
 В `style.css` можно писать говорящие классы для FXML:
@@ -386,7 +399,7 @@ build/final_style.css
 }
 ```
 
-После обработки в `build/final_style.css` получится обычный JavaFX CSS без `@apply`:
+После обработки в `target/generated-resources/com/filemanager/styles/final_style.css` получится обычный JavaFX CSS без `@apply`:
 
 ```css
 .danger-button {
@@ -397,17 +410,17 @@ build/final_style.css
 }
 ```
 
-Запуск из корня проекта:
+Ручной запуск из корня проекта:
 
 ```bash
-javac TailwindApplyPreprocessor.java
-java TailwindApplyPreprocessor
+javac -d target/preprocessor-classes src/build/java/com/filemanager/build/TailwindApplyPreprocessor.java
+java -cp target/preprocessor-classes com.filemanager.build.TailwindApplyPreprocessor src/main/styles/tailwind-utilities.css src/main/styles/style.css target/generated-resources/com/filemanager/styles/final_style.css
 ```
 
-Можно передать свои пути:
+При обычном Maven-запуске это выполняется автоматически на фазе `generate-resources`:
 
 ```bash
-java TailwindApplyPreprocessor tailwind-utilities.css style.css build/final_style.css
+mvn generate-resources
 ```
 
 В JavaFX нужно подключать уже итоговый файл:
@@ -418,11 +431,7 @@ scene.getStylesheets().add(
 );
 ```
 
-Если файл генерируется в `build/final_style.css`, перед запуском приложения его нужно перенести или генерировать сразу в папку ресурсов, например:
-
-```bash
-java TailwindApplyPreprocessor tailwind-utilities.css style.css src/main/resources/com/filemanager/styles/final_style.css
-```
+Папка `target/generated-resources` подключена в `pom.xml` как ресурсная директория, поэтому `final_style.css` попадает в classpath приложения.
 
 ## Хранение настроек
 
@@ -481,4 +490,4 @@ com.filemanager.Main
 
 ## Итог
 
-Файловый менеджер должен быть простым JavaFX-приложением с понятной MVC-структурой. Готовый файл `tailwind-utilities.css` используется как база стилизации, `style.css` содержит говорящие классы с `@apply`, а JavaFX подключает сгенерированный `final_style.css`.
+Файловый менеджер должен быть простым JavaFX-приложением с понятной MVC-структурой. `src/main/styles/tailwind-utilities.css` используется как база стилизации, `src/main/styles/style.css` содержит говорящие классы с `@apply`, а JavaFX подключает сгенерированный `final_style.css`.
