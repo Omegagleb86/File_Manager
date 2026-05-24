@@ -1,0 +1,21 @@
+/* This file is written by the developer and processed into build/final_style.css. */
+
+.header {
+    @apply p-4 bg-gray-100 border border-gray-300 rounded-md;
+}
+
+.toolbar-button {
+    @apply px-3 py-2 bg-gray-200 rounded-md text-fill-gray-900;
+}
+
+.danger-button {
+    @apply px-3 py-2 bg-red-100 rounded-md text-fill-red-900;
+}
+
+.address-field {
+    @apply px-3 py-2 bg-white border border-gray-300 rounded-md;
+}
+
+.status-text {
+    @apply text-sm text-fill-gray-700;
+}

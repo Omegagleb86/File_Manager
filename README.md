@@ -74,18 +74,7 @@ scene.getStylesheets().add(
 );
 ```
 
-Также можно подключать собственную тему поверх utility-файла:
-
-```java
-scene.getStylesheets().add(
-        Main.class.getResource("/com/filemanager/styles/tailwind-utilities.css").toExternalForm()
-);
-scene.getStylesheets().add(
-        Main.class.getResource("/com/filemanager/styles/app.css").toExternalForm()
-);
-```
-
-В этом случае `tailwind-utilities.css` отвечает за готовые классы, а `app.css` — за уникальный стиль файлового менеджера.
+Вся стилизация интерфейса должна выполняться через классы из этого файла. Дополнительный `app.css` в таком варианте не нужен: внешний вид задаётся прямо в FXML через `styleClass`.
 
 ## Пример использования utility-классов в FXML
 
@@ -145,10 +134,7 @@ file-manager/
 │                   ├── view/
 │                   │   └── main-view.fxml
 │                   └── styles/
-│                       ├── tailwind-utilities.css
-│                       ├── app.css
-│                       ├── light.css
-│                       └── dark.css
+│                       └── tailwind-utilities.css
 ```
 
 ## Основные модули
@@ -252,9 +238,6 @@ public class Main extends Application {
         scene.getStylesheets().add(
                 Main.class.getResource("/com/filemanager/styles/tailwind-utilities.css").toExternalForm()
         );
-        scene.getStylesheets().add(
-                Main.class.getResource("/com/filemanager/styles/app.css").toExternalForm()
-        );
 
         stage.setTitle("Файловый менеджер");
         stage.setMinWidth(900);
@@ -287,33 +270,33 @@ public class Main extends Application {
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.filemanager.controller.MainController"
-            styleClass="root">
+            styleClass="bg-gray-50">
 
     <top>
-        <VBox spacing="8" styleClass="p-3 bg-gray-100">
+        <VBox spacing="8" styleClass="p-3 bg-gray-100 border border-gray-200">
             <HBox spacing="8" styleClass="hgap-2">
-                <Button fx:id="backButton" text="Назад" onAction="#goBack"/>
-                <Button fx:id="forwardButton" text="Вперёд" onAction="#goForward"/>
-                <Button text="Домой" onAction="#goHome"/>
-                <Button text="Обновить" onAction="#refreshDirectory"/>
-                <TextField fx:id="pathField" HBox.hgrow="ALWAYS" promptText="Путь к папке"/>
+                <Button fx:id="backButton" text="Назад" onAction="#goBack" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
+                <Button fx:id="forwardButton" text="Вперёд" onAction="#goForward" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
+                <Button text="Домой" onAction="#goHome" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
+                <Button text="Обновить" onAction="#refreshDirectory" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
+                <TextField fx:id="pathField" HBox.hgrow="ALWAYS" promptText="Путь к папке" styleClass="px-3 py-2 rounded-md bg-white border border-gray-300"/>
             </HBox>
 
             <HBox spacing="8" styleClass="hgap-2">
-                <Button text="Файл" onAction="#createFile"/>
-                <Button text="Папка" onAction="#createDirectory"/>
-                <Button text="Открыть" onAction="#openSelected"/>
-                <Button text="Копировать" onAction="#copySelected"/>
-                <Button text="Переместить" onAction="#moveSelected"/>
-                <Button text="Переименовать" onAction="#renameSelected"/>
-                <Button text="Удалить" onAction="#deleteSelected" styleClass="danger-button"/>
-                <TextField fx:id="searchField" HBox.hgrow="ALWAYS" promptText="Поиск по имени"/>
+                <Button text="Файл" onAction="#createFile" styleClass="px-3 py-2 rounded-md bg-blue-100 text-fill-blue-900"/>
+                <Button text="Папка" onAction="#createDirectory" styleClass="px-3 py-2 rounded-md bg-blue-100 text-fill-blue-900"/>
+                <Button text="Открыть" onAction="#openSelected" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
+                <Button text="Копировать" onAction="#copySelected" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
+                <Button text="Переместить" onAction="#moveSelected" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
+                <Button text="Переименовать" onAction="#renameSelected" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
+                <Button text="Удалить" onAction="#deleteSelected" styleClass="px-3 py-2 rounded-md bg-red-100 text-fill-red-900"/>
+                <TextField fx:id="searchField" HBox.hgrow="ALWAYS" promptText="Поиск по имени" styleClass="px-3 py-2 rounded-md bg-white border border-gray-300"/>
             </HBox>
         </VBox>
     </top>
 
     <center>
-        <TableView fx:id="fileTable">
+        <TableView fx:id="fileTable" styleClass="bg-white border border-gray-200">
             <columns>
                 <TableColumn fx:id="nameColumn" text="Имя" prefWidth="260"/>
                 <TableColumn fx:id="typeColumn" text="Тип" prefWidth="100"/>
@@ -325,43 +308,113 @@ public class Main extends Application {
     </center>
 
     <bottom>
-        <HBox styleClass="p-2 bg-gray-100">
-            <Label fx:id="statusLabel" text="Готово"/>
+        <HBox styleClass="p-2 bg-gray-100 border border-gray-200">
+            <Label fx:id="statusLabel" text="Готово" styleClass="text-fill-gray-700"/>
         </HBox>
     </bottom>
 </BorderPane>
 ```
 
-## Пример собственного `app.css`
+## Оформление только через Tailwind CSS
 
-`tailwind-utilities.css` даёт набор утилит, но для специфичных элементов файлового менеджера удобно добавить отдельный файл `app.css`.
+Отдельный `app.css` не создаётся. Все визуальные свойства задаются через utility-классы из `tailwind-utilities.css` прямо в FXML.
+
+Например, кнопка удаления оформляется так:
+
+```xml
+<Button text="Удалить"
+        onAction="#deleteSelected"
+        styleClass="px-3 py-2 rounded-md bg-red-100 text-fill-red-900"/>
+```
+
+Адресная строка оформляется так:
+
+```xml
+<TextField fx:id="pathField"
+           HBox.hgrow="ALWAYS"
+           promptText="Путь к папке"
+           styleClass="px-3 py-2 rounded-md bg-white border border-gray-300"/>
+```
+
+Основная панель оформляется так:
+
+```xml
+<VBox spacing="8" styleClass="p-3 bg-gray-100 border border-gray-200">
+    ...
+</VBox>
+```
+
+Такой подход делает README и будущий проект единообразными: есть один CSS-файл с утилитами, а внешний вид каждого элемента собирается из готовых классов.
+
+## Препроцессор `@apply`
+
+Так как в JavaFX CSS нельзя сделать один CSS-класс наследником другого CSS-класса, для проекта добавлен Java-препроцессор:
+
+```text
+TailwindApplyPreprocessor.java
+```
+
+Он читает:
+
+```text
+tailwind-utilities.css
+style.css
+```
+
+И создаёт итоговый файл:
+
+```text
+build/final_style.css
+```
+
+В `style.css` можно писать говорящие классы для FXML:
 
 ```css
-.root {
-    -fx-font-family: "Segoe UI", "Arial";
-    -fx-font-size: 13px;
-    -fx-background-color: #f5f7fa;
-}
-
-.button {
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
-    -fx-padding: 7 12;
+.header {
+    @apply p-4 bg-gray-100 border border-gray-300 rounded-md;
 }
 
 .danger-button {
+    @apply px-3 py-2 bg-red-100 rounded-md text-fill-red-900;
+}
+```
+
+После обработки в `build/final_style.css` получится обычный JavaFX CSS без `@apply`:
+
+```css
+.danger-button {
+    -fx-padding: 8px 12px 8px 12px;
     -fx-background-color: #fee2e2;
-    -fx-text-fill: #991b1b;
+    -fx-border-radius: 6px;
+    -fx-text-fill: #7f1d1d;
 }
+```
 
-.danger-button:hover {
-    -fx-background-color: #fecaca;
-}
+Запуск из корня проекта:
 
-.table-view {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #d8dee9;
-}
+```bash
+javac TailwindApplyPreprocessor.java
+java TailwindApplyPreprocessor
+```
+
+Можно передать свои пути:
+
+```bash
+java TailwindApplyPreprocessor tailwind-utilities.css style.css build/final_style.css
+```
+
+В JavaFX нужно подключать уже итоговый файл:
+
+```java
+scene.getStylesheets().add(
+        Main.class.getResource("/com/filemanager/styles/final_style.css").toExternalForm()
+);
+```
+
+Если файл генерируется в `build/final_style.css`, перед запуском приложения его нужно перенести или генерировать сразу в папку ресурсов, например:
+
+```bash
+java TailwindApplyPreprocessor tailwind-utilities.css style.css src/main/resources/com/filemanager/styles/final_style.css
 ```
 
 ## Хранение настроек
@@ -421,4 +474,4 @@ com.filemanager.Main
 
 ## Итог
 
-Файловый менеджер должен быть простым JavaFX-приложением с понятной MVC-структурой. Готовый файл `tailwind-utilities.css` используется как база для стилизации интерфейса через utility-классы, а собственные стили проекта лучше держать отдельно в `app.css`, `light.css` и `dark.css`.
+Файловый менеджер должен быть простым JavaFX-приложением с понятной MVC-структурой. Готовый файл `tailwind-utilities.css` используется как единственная база стилизации: интерфейс оформляется через utility-классы в FXML без отдельного `app.css`.
