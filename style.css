@@ -1,7 +1,23 @@
-/* This file is written by the developer and processed into build/final_style.css. */
+/* This file is written by the developer and processed into final_style.css. */
+
+.app-root {
+    @apply bg-gray-50;
+}
 
 .header {
     @apply p-4 bg-gray-100 border border-gray-300 rounded-md;
+}
+
+.navigation-bar {
+    @apply bg-gray-100;
+}
+
+.action-bar {
+    @apply bg-gray-100;
+}
+
+.primary-button {
+    @apply px-3 py-2 bg-blue-100 rounded-md text-fill-blue-900;
 }
 
 .toolbar-button {
@@ -14,6 +30,18 @@
 
 .address-field {
     @apply px-3 py-2 bg-white border border-gray-300 rounded-md;
+}
+
+.search-field {
+    @apply px-3 py-2 bg-white border border-gray-300 rounded-md;
+}
+
+.file-table {
+    @apply bg-white border border-gray-200;
+}
+
+.status-bar {
+    @apply p-2 bg-gray-100 border border-gray-200;
 }
 
 .status-text {

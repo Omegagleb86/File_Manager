@@ -1,0 +1,76 @@
+/* This file is written by the developer and processed into final_style.css. */
+
+.app-root {
+    -fx-background-color: #f9fafb;
+}
+
+.header {
+    -fx-padding: 16px 16px 16px 16px;
+    -fx-background-color: #f3f4f6;
+    -fx-border-width: 1px;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 6px;
+}
+
+.navigation-bar {
+    -fx-background-color: #f3f4f6;
+}
+
+.action-bar {
+    -fx-background-color: #f3f4f6;
+}
+
+.primary-button {
+    -fx-padding: 8px 12px 8px 12px;
+    -fx-background-color: #dbeafe;
+    -fx-border-radius: 6px;
+    -fx-text-fill: #1e3a8a;
+}
+
+.toolbar-button {
+    -fx-padding: 8px 12px 8px 12px;
+    -fx-background-color: #e5e7eb;
+    -fx-border-radius: 6px;
+    -fx-text-fill: #111827;
+}
+
+.danger-button {
+    -fx-padding: 8px 12px 8px 12px;
+    -fx-background-color: #fee2e2;
+    -fx-border-radius: 6px;
+    -fx-text-fill: #7f1d1d;
+}
+
+.address-field {
+    -fx-padding: 8px 12px 8px 12px;
+    -fx-background-color: #ffffff;
+    -fx-border-width: 1px;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 6px;
+}
+
+.search-field {
+    -fx-padding: 8px 12px 8px 12px;
+    -fx-background-color: #ffffff;
+    -fx-border-width: 1px;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 6px;
+}
+
+.file-table {
+    -fx-background-color: #ffffff;
+    -fx-border-width: 1px;
+    -fx-border-color: #e5e7eb;
+}
+
+.status-bar {
+    -fx-padding: 8px 8px 8px 8px;
+    -fx-background-color: #f3f4f6;
+    -fx-border-width: 1px;
+    -fx-border-color: #e5e7eb;
+}
+
+.status-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #374151;
+}

@@ -74,21 +74,21 @@ scene.getStylesheets().add(
 );
 ```
 
-Вся стилизация интерфейса должна выполняться через классы из этого файла. Дополнительный `app.css` в таком варианте не нужен: внешний вид задаётся прямо в FXML через `styleClass`.
+Стилизация строится через этот файл, но в FXML не нужно писать длинные наборы utility-классов. Для удобства используется `style.css` с говорящими классами и директивой `@apply`, а Java-препроцессор генерирует итоговый `final_style.css`.
 
-## Пример использования utility-классов в FXML
+## Пример использования стилей в FXML
 
 ```xml
-<VBox spacing="8" styleClass="p-4 bg-gray-100">
-    <HBox spacing="8" styleClass="hgap-2">
-        <Button text="Назад" styleClass="px-3 py-2 rounded-md bg-gray-200"/>
-        <Button text="Вперёд" styleClass="px-3 py-2 rounded-md bg-gray-200"/>
-        <TextField promptText="Путь к папке" styleClass="px-3 py-2"/>
+<VBox spacing="8" styleClass="header">
+    <HBox spacing="8" styleClass="navigation-bar">
+        <Button text="Назад" styleClass="toolbar-button"/>
+        <Button text="Вперёд" styleClass="toolbar-button"/>
+        <TextField promptText="Путь к папке" styleClass="address-field"/>
     </HBox>
 </VBox>
 ```
 
-Важно: JavaFX CSS не полностью повторяет обычный браузерный CSS, поэтому utility-файл должен использоваться именно как набор классов для JavaFX-компонентов.
+Классы `header`, `toolbar-button` и `address-field` описываются в `style.css` через `@apply`, а затем раскрываются препроцессором в обычные JavaFX CSS-свойства.
 
 ## Архитектура
 
@@ -236,7 +236,7 @@ public class Main extends Application {
         Scene scene = new Scene(loader.load(), 1100, 700);
 
         scene.getStylesheets().add(
-                Main.class.getResource("/com/filemanager/styles/tailwind-utilities.css").toExternalForm()
+                Main.class.getResource("/com/filemanager/styles/final_style.css").toExternalForm()
         );
 
         stage.setTitle("Файловый менеджер");
@@ -257,7 +257,6 @@ public class Main extends Application {
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
@@ -270,81 +269,89 @@ public class Main extends Application {
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.filemanager.controller.MainController"
-            styleClass="bg-gray-50">
+            styleClass="app-root">
 
     <top>
-        <VBox spacing="8" styleClass="p-3 bg-gray-100 border border-gray-200">
-            <HBox spacing="8" styleClass="hgap-2">
-                <Button fx:id="backButton" text="Назад" onAction="#goBack" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
-                <Button fx:id="forwardButton" text="Вперёд" onAction="#goForward" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
-                <Button text="Домой" onAction="#goHome" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
-                <Button text="Обновить" onAction="#refreshDirectory" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
-                <TextField fx:id="pathField" HBox.hgrow="ALWAYS" promptText="Путь к папке" styleClass="px-3 py-2 rounded-md bg-white border border-gray-300"/>
+        <VBox spacing="8" styleClass="header">
+            <HBox spacing="8" styleClass="navigation-bar">
+                <Button fx:id="backButton" text="Назад" onAction="#goBack" styleClass="toolbar-button"/>
+                <Button fx:id="forwardButton" text="Вперёд" onAction="#goForward" styleClass="toolbar-button"/>
+                <Button text="Домой" onAction="#goHome" styleClass="toolbar-button"/>
+                <Button text="Обновить" onAction="#refreshDirectory" styleClass="toolbar-button"/>
+                <TextField fx:id="pathField" HBox.hgrow="ALWAYS" promptText="Путь к папке" styleClass="address-field"/>
             </HBox>
 
-            <HBox spacing="8" styleClass="hgap-2">
-                <Button text="Файл" onAction="#createFile" styleClass="px-3 py-2 rounded-md bg-blue-100 text-fill-blue-900"/>
-                <Button text="Папка" onAction="#createDirectory" styleClass="px-3 py-2 rounded-md bg-blue-100 text-fill-blue-900"/>
-                <Button text="Открыть" onAction="#openSelected" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
-                <Button text="Копировать" onAction="#copySelected" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
-                <Button text="Переместить" onAction="#moveSelected" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
-                <Button text="Переименовать" onAction="#renameSelected" styleClass="px-3 py-2 rounded-md bg-gray-200 text-fill-gray-900"/>
-                <Button text="Удалить" onAction="#deleteSelected" styleClass="px-3 py-2 rounded-md bg-red-100 text-fill-red-900"/>
-                <TextField fx:id="searchField" HBox.hgrow="ALWAYS" promptText="Поиск по имени" styleClass="px-3 py-2 rounded-md bg-white border border-gray-300"/>
+            <HBox spacing="8" styleClass="action-bar">
+                <Button text="Файл" onAction="#createFile" styleClass="primary-button"/>
+                <Button text="Папка" onAction="#createDirectory" styleClass="primary-button"/>
+                <Button text="Открыть" onAction="#openSelected" styleClass="toolbar-button"/>
+                <Button text="Копировать" onAction="#copySelected" styleClass="toolbar-button"/>
+                <Button text="Переместить" onAction="#moveSelected" styleClass="toolbar-button"/>
+                <Button text="Переименовать" onAction="#renameSelected" styleClass="toolbar-button"/>
+                <Button text="Удалить" onAction="#deleteSelected" styleClass="danger-button"/>
+                <TextField fx:id="searchField" HBox.hgrow="ALWAYS" promptText="Поиск" styleClass="search-field"/>
             </HBox>
         </VBox>
     </top>
 
     <center>
-        <TableView fx:id="fileTable" styleClass="bg-white border border-gray-200">
+        <TableView fx:id="fileTable" styleClass="file-table">
             <columns>
                 <TableColumn fx:id="nameColumn" text="Имя" prefWidth="260"/>
                 <TableColumn fx:id="typeColumn" text="Тип" prefWidth="100"/>
-                <TableColumn fx:id="sizeColumn" text="Размер" prefWidth="110"/>
-                <TableColumn fx:id="modifiedColumn" text="Изменён" prefWidth="160"/>
-                <TableColumn fx:id="pathColumn" text="Путь" prefWidth="420"/>
+                <TableColumn fx:id="sizeColumn" text="Размер" prefWidth="120"/>
+                <TableColumn fx:id="modifiedColumn" text="Изменён" prefWidth="170"/>
+                <TableColumn fx:id="pathColumn" text="Путь" prefWidth="450"/>
             </columns>
         </TableView>
     </center>
 
     <bottom>
-        <HBox styleClass="p-2 bg-gray-100 border border-gray-200">
-            <Label fx:id="statusLabel" text="Готово" styleClass="text-fill-gray-700"/>
+        <HBox styleClass="status-bar">
+            <Label fx:id="statusLabel" text="Готово" styleClass="status-text"/>
         </HBox>
     </bottom>
 </BorderPane>
 ```
 
-## Оформление только через Tailwind CSS
+## Оформление через Tailwind CSS и `@apply`
 
-Отдельный `app.css` не создаётся. Все визуальные свойства задаются через utility-классы из `tailwind-utilities.css` прямо в FXML.
+Отдельный `app.css` не создаётся. Разработчик пишет говорящие классы в `style.css`, а внутри них использует utility-классы из `tailwind-utilities.css`.
 
-Например, кнопка удаления оформляется так:
+Например, кнопка удаления в FXML выглядит так:
 
 ```xml
 <Button text="Удалить"
         onAction="#deleteSelected"
-        styleClass="px-3 py-2 rounded-md bg-red-100 text-fill-red-900"/>
+        styleClass="danger-button"/>
 ```
 
-Адресная строка оформляется так:
+А в `style.css` она описывается так:
+
+```css
+.danger-button {
+    @apply px-3 py-2 bg-red-100 rounded-md text-fill-red-900;
+}
+```
+
+Адресная строка в FXML:
 
 ```xml
 <TextField fx:id="pathField"
            HBox.hgrow="ALWAYS"
            promptText="Путь к папке"
-           styleClass="px-3 py-2 rounded-md bg-white border border-gray-300"/>
+           styleClass="address-field"/>
 ```
 
-Основная панель оформляется так:
+И её описание в `style.css`:
 
-```xml
-<VBox spacing="8" styleClass="p-3 bg-gray-100 border border-gray-200">
-    ...
-</VBox>
+```css
+.address-field {
+    @apply px-3 py-2 bg-white border border-gray-300 rounded-md;
+}
 ```
 
-Такой подход делает README и будущий проект единообразными: есть один CSS-файл с утилитами, а внешний вид каждого элемента собирается из готовых классов.
+Такой подход оставляет FXML читаемым, а стили всё равно собираются только из Tailwind-подобных utility-классов.
 
 ## Препроцессор `@apply`
 
@@ -474,4 +481,4 @@ com.filemanager.Main
 
 ## Итог
 
-Файловый менеджер должен быть простым JavaFX-приложением с понятной MVC-структурой. Готовый файл `tailwind-utilities.css` используется как единственная база стилизации: интерфейс оформляется через utility-классы в FXML без отдельного `app.css`.
+Файловый менеджер должен быть простым JavaFX-приложением с понятной MVC-структурой. Готовый файл `tailwind-utilities.css` используется как база стилизации, `style.css` содержит говорящие классы с `@apply`, а JavaFX подключает сгенерированный `final_style.css`.
