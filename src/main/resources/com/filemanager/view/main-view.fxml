@@ -91,7 +91,7 @@
                             <HBox spacing="8">
                                 <ComboBox fx:id="ruleKindCombo" prefWidth="170"/>
                                 <TextField fx:id="rulePatternField" HBox.hgrow="ALWAYS" promptText="Например: java, README.md, tailwind"/>
-                                <ComboBox fx:id="ruleIconCombo" HBox.hgrow="ALWAYS" prefWidth="360"/>
+                                <TextField fx:id="ruleIconField" HBox.hgrow="ALWAYS" promptText="Путь к выбранной SVG-иконке"/>
                             </HBox>
                             <HBox spacing="8">
                                 <Button text="Выбрать внешнюю SVG" onAction="#chooseExternalIcon" styleClass="toolbar-button"/>

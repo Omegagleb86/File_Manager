@@ -105,7 +105,7 @@ public class MainController {
     private TextField rulePatternField;
 
     @FXML
-    private ComboBox<String> ruleIconCombo;
+    private TextField ruleIconField;
 
     @FXML
     private Label settingsStatusLabel;
@@ -145,10 +145,6 @@ public class MainController {
 
         ruleKindCombo.setItems(FXCollections.observableArrayList("extension", "name", "name-contains"));
         ruleKindCombo.getSelectionModel().select("extension");
-        ruleIconCombo.setItems(FXCollections.observableArrayList(iconSettingsService.getAvailableIcons()));
-        if (!ruleIconCombo.getItems().isEmpty()) {
-            ruleIconCombo.getSelectionModel().selectFirst();
-        }
 
         reloadIconRules();
     }
@@ -317,7 +313,7 @@ public class MainController {
 
         java.io.File selected = chooser.showOpenDialog(iconRuleTable.getScene().getWindow());
         if (selected != null) {
-            ruleIconCombo.setValue(selected.toPath().toString());
+            ruleIconField.setText(selected.toPath().toString());
             settingsStatusLabel.setText("Выбрана внешняя иконка");
         }
     }
@@ -326,7 +322,7 @@ public class MainController {
     private void addIconRule() {
         String kind = ruleKindCombo.getValue();
         String pattern = rulePatternField.getText();
-        String icon = ruleIconCombo.getValue();
+        String icon = ruleIconField.getText();
 
         if (kind == null || pattern == null || pattern.isBlank() || icon == null || icon.isBlank()) {
             dialogManager.warning("Правило не добавлено", "Укажите тип правила, значение и иконку.");
@@ -336,6 +332,7 @@ public class MainController {
         try {
             iconSettingsService.addUserRule(kind, pattern, icon);
             rulePatternField.clear();
+            ruleIconField.clear();
             reloadIconRules();
             refreshDirectory();
             settingsStatusLabel.setText("Правило добавлено");

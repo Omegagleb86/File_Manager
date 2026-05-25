@@ -3,12 +3,10 @@ package com.filemanager.service;
 import com.filemanager.model.IconRule;
 
 import java.io.IOException;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
@@ -36,28 +34,6 @@ public class IconSettingsService {
 
     public List<IconRule> getRules() {
         return new ArrayList<>(rules);
-    }
-
-    public List<String> getAvailableIcons() {
-        List<String> icons = new ArrayList<>();
-
-        try {
-            URL imageUrl = IconSettingsService.class.getResource(IMAGE_FOLDER);
-            if (imageUrl == null) {
-                return icons;
-            }
-
-            Path imageDirectory = Path.of(imageUrl.toURI());
-            try (var stream = Files.list(imageDirectory)) {
-                stream.filter(path -> path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".svg"))
-                        .sorted(Comparator.comparing(path -> path.getFileName().toString()))
-                        .forEach(path -> icons.add(IMAGE_FOLDER + path.getFileName()));
-            }
-        } catch (Exception ignored) {
-            // The settings screen can still work with manually entered paths.
-        }
-
-        return icons;
     }
 
     public void addUserRule(String kind, String pattern, String icon) throws IOException {
