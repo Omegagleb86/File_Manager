@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
@@ -14,44 +17,91 @@
             fx:controller="com.filemanager.controller.MainController"
             styleClass="app-root">
 
-    <top>
-        <VBox spacing="8" styleClass="header">
-            <HBox spacing="8" styleClass="navigation-bar">
-                <Button fx:id="backButton" text="Назад" onAction="#goBack" styleClass="toolbar-button"/>
-                <Button fx:id="forwardButton" text="Вперёд" onAction="#goForward" styleClass="toolbar-button"/>
-                <Button text="Домой" onAction="#goHome" styleClass="toolbar-button"/>
-                <Button text="Обновить" onAction="#refreshDirectory" styleClass="toolbar-button"/>
-                <TextField fx:id="pathField" HBox.hgrow="ALWAYS" promptText="Путь к папке" styleClass="address-field"/>
-            </HBox>
-
-            <HBox spacing="8" styleClass="action-bar">
-                <Button text="Файл" onAction="#createFile" styleClass="primary-button"/>
-                <Button text="Папка" onAction="#createDirectory" styleClass="primary-button"/>
-                <Button text="Открыть" onAction="#openSelected" styleClass="toolbar-button"/>
-                <Button text="Копировать" onAction="#copySelected" styleClass="toolbar-button"/>
-                <Button text="Переместить" onAction="#moveSelected" styleClass="toolbar-button"/>
-                <Button text="Переименовать" onAction="#renameSelected" styleClass="toolbar-button"/>
-                <Button text="Удалить" onAction="#deleteSelected" styleClass="danger-button"/>
-                <TextField fx:id="searchField" HBox.hgrow="ALWAYS" promptText="Поиск" styleClass="search-field"/>
-            </HBox>
-        </VBox>
-    </top>
-
     <center>
-        <TableView fx:id="fileTable" styleClass="file-table">
-            <columns>
-                <TableColumn fx:id="nameColumn" text="Имя" prefWidth="260"/>
-                <TableColumn fx:id="typeColumn" text="Тип" prefWidth="100"/>
-                <TableColumn fx:id="sizeColumn" text="Размер" prefWidth="120"/>
-                <TableColumn fx:id="modifiedColumn" text="Изменён" prefWidth="170"/>
-                <TableColumn fx:id="pathColumn" text="Путь" prefWidth="450"/>
-            </columns>
-        </TableView>
-    </center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+            <Tab text="Файлы">
+                <BorderPane>
+                    <top>
+                        <VBox spacing="8" styleClass="header">
+                            <HBox spacing="8" styleClass="navigation-bar">
+                                <Button fx:id="backButton" text="Назад" onAction="#goBack" styleClass="toolbar-button"/>
+                                <Button fx:id="forwardButton" text="Вперёд" onAction="#goForward" styleClass="toolbar-button"/>
+                                <Button text="Домой" onAction="#goHome" styleClass="toolbar-button"/>
+                                <Button text="Обновить" onAction="#refreshDirectory" styleClass="toolbar-button"/>
+                                <TextField fx:id="pathField" HBox.hgrow="ALWAYS" promptText="Путь к папке" styleClass="address-field"/>
+                            </HBox>
 
-    <bottom>
-        <HBox styleClass="status-bar">
-            <Label fx:id="statusLabel" text="Готово" styleClass="status-text"/>
-        </HBox>
-    </bottom>
+                            <HBox spacing="8" styleClass="action-bar">
+                                <Button text="Файл" onAction="#createFile" styleClass="primary-button"/>
+                                <Button text="Папка" onAction="#createDirectory" styleClass="primary-button"/>
+                                <Button text="Открыть" onAction="#openSelected" styleClass="toolbar-button"/>
+                                <Button text="Копировать" onAction="#copySelected" styleClass="toolbar-button"/>
+                                <Button text="Переместить" onAction="#moveSelected" styleClass="toolbar-button"/>
+                                <Button text="Переименовать" onAction="#renameSelected" styleClass="toolbar-button"/>
+                                <Button text="Удалить" onAction="#deleteSelected" styleClass="danger-button"/>
+                                <TextField fx:id="searchField" HBox.hgrow="ALWAYS" promptText="Поиск" styleClass="search-field"/>
+                            </HBox>
+                        </VBox>
+                    </top>
+
+                    <center>
+                        <TableView fx:id="fileTable" styleClass="file-table">
+                            <columns>
+                                <TableColumn fx:id="iconColumn" text="" prefWidth="48"/>
+                                <TableColumn fx:id="nameColumn" text="Имя" prefWidth="250"/>
+                                <TableColumn fx:id="typeColumn" text="Тип" prefWidth="100"/>
+                                <TableColumn fx:id="sizeColumn" text="Размер" prefWidth="120"/>
+                                <TableColumn fx:id="modifiedColumn" text="Изменён" prefWidth="170"/>
+                                <TableColumn fx:id="pathColumn" text="Путь" prefWidth="420"/>
+                            </columns>
+                        </TableView>
+                    </center>
+
+                    <bottom>
+                        <HBox styleClass="status-bar">
+                            <Label fx:id="statusLabel" text="Готово" styleClass="status-text"/>
+                        </HBox>
+                    </bottom>
+                </BorderPane>
+            </Tab>
+
+            <Tab text="Настройки">
+                <BorderPane>
+                    <top>
+                        <VBox spacing="8" styleClass="settings-header">
+                            <Label text="Иконки файлов" styleClass="settings-title"/>
+                            <Label text="Правила применяются по имени, части имени или расширению. Для файлов с tailwind в названии всегда выбирается Tailwind SVG." styleClass="settings-description"/>
+                        </VBox>
+                    </top>
+
+                    <center>
+                        <TableView fx:id="iconRuleTable" styleClass="file-table">
+                            <columns>
+                                <TableColumn fx:id="iconPreviewColumn" text="" prefWidth="48"/>
+                                <TableColumn fx:id="ruleKindColumn" text="Тип правила" prefWidth="150"/>
+                                <TableColumn fx:id="rulePatternColumn" text="Значение" prefWidth="180"/>
+                                <TableColumn fx:id="ruleIconColumn" text="Иконка" prefWidth="460"/>
+                                <TableColumn fx:id="ruleSourceColumn" text="Источник" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </center>
+
+                    <bottom>
+                        <VBox spacing="8" styleClass="settings-form">
+                            <HBox spacing="8">
+                                <ComboBox fx:id="ruleKindCombo" prefWidth="170"/>
+                                <TextField fx:id="rulePatternField" HBox.hgrow="ALWAYS" promptText="Например: java, README.md, tailwind"/>
+                                <ComboBox fx:id="ruleIconCombo" HBox.hgrow="ALWAYS" prefWidth="360"/>
+                            </HBox>
+                            <HBox spacing="8">
+                                <Button text="Выбрать внешнюю SVG" onAction="#chooseExternalIcon" styleClass="toolbar-button"/>
+                                <Button text="Добавить правило" onAction="#addIconRule" styleClass="primary-button"/>
+                                <Label fx:id="settingsStatusLabel" text="Готово" styleClass="status-text"/>
+                            </HBox>
+                        </VBox>
+                    </bottom>
+                </BorderPane>
+            </Tab>
+        </TabPane>
+    </center>
 </BorderPane>

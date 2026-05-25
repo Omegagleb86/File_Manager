@@ -16,6 +16,10 @@
     @apply bg-gray-100;
 }
 
+.main-tabs {
+    @apply bg-gray-50;
+}
+
 .primary-button {
     @apply px-3 py-2 bg-blue-100 rounded-md text-fill-blue-900;
 }
@@ -46,4 +50,20 @@
 
 .status-text {
     @apply text-sm text-fill-gray-700;
+}
+
+.settings-header {
+    @apply p-4 bg-gray-100 border border-gray-300 rounded-md;
+}
+
+.settings-title {
+    @apply text-lg text-fill-gray-900;
+}
+
+.settings-description {
+    @apply text-sm text-fill-gray-600;
+}
+
+.settings-form {
+    @apply p-4 bg-gray-100 border border-gray-200;
 }

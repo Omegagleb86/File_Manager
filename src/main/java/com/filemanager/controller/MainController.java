@@ -1,22 +1,28 @@
 package com.filemanager.controller;
 
 import com.filemanager.model.FileTableModel;
+import com.filemanager.model.IconRule;
 import com.filemanager.service.FileManagerService;
+import com.filemanager.service.IconSettingsService;
 import com.filemanager.service.NavigationService;
 import com.filemanager.service.SearchService;
 import com.filemanager.service.SettingsManager;
 import com.filemanager.util.DialogManager;
+import com.filemanager.util.SvgIconFactory;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.stage.DirectoryChooser;
+import javafx.stage.FileChooser;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -29,8 +35,11 @@ public class MainController {
     private final FileManagerService fileManagerService = new FileManagerService();
     private final SearchService searchService = new SearchService();
     private final SettingsManager settingsManager = new SettingsManager();
+    private final IconSettingsService iconSettingsService = new IconSettingsService();
     private final DialogManager dialogManager = new DialogManager();
+    private final SvgIconFactory svgIconFactory = new SvgIconFactory();
     private final ObservableList<FileTableModel> visibleItems = FXCollections.observableArrayList();
+    private final ObservableList<IconRule> iconRules = FXCollections.observableArrayList();
 
     private NavigationService navigationService;
     private List<FileTableModel> directoryItems = List.of();
@@ -51,6 +60,9 @@ public class MainController {
     private TableView<FileTableModel> fileTable;
 
     @FXML
+    private TableColumn<FileTableModel, String> iconColumn;
+
+    @FXML
     private TableColumn<FileTableModel, String> nameColumn;
 
     @FXML
@@ -69,9 +81,40 @@ public class MainController {
     private Label statusLabel;
 
     @FXML
+    private TableView<IconRule> iconRuleTable;
+
+    @FXML
+    private TableColumn<IconRule, String> iconPreviewColumn;
+
+    @FXML
+    private TableColumn<IconRule, String> ruleKindColumn;
+
+    @FXML
+    private TableColumn<IconRule, String> rulePatternColumn;
+
+    @FXML
+    private TableColumn<IconRule, String> ruleIconColumn;
+
+    @FXML
+    private TableColumn<IconRule, String> ruleSourceColumn;
+
+    @FXML
+    private ComboBox<String> ruleKindCombo;
+
+    @FXML
+    private TextField rulePatternField;
+
+    @FXML
+    private ComboBox<String> ruleIconCombo;
+
+    @FXML
+    private Label settingsStatusLabel;
+
+    @FXML
     public void initialize() {
         navigationService = new NavigationService(settingsManager.getLastDirectory());
         configureTable();
+        configureSettings();
         configureEvents();
         refreshDirectory();
     }
@@ -79,6 +122,10 @@ public class MainController {
     private void configureTable() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
+        iconColumn.setCellValueFactory(data -> new SimpleStringProperty(
+                iconSettingsService.resolveIcon(data.getValue().getPath(), data.getValue().isDirectory())
+        ));
+        iconColumn.setCellFactory(column -> svgCell(24));
         nameColumn.setCellValueFactory(data -> data.getValue().nameProperty());
         typeColumn.setCellValueFactory(data -> data.getValue().typeProperty());
         sizeColumn.setCellValueFactory(data -> new SimpleStringProperty(formatSize(data.getValue())));
@@ -86,6 +133,42 @@ public class MainController {
         pathColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPath().toString()));
 
         fileTable.setItems(visibleItems);
+    }
+
+    private void configureSettings() {
+        iconPreviewColumn.setCellValueFactory(data -> data.getValue().iconProperty());
+        iconPreviewColumn.setCellFactory(column -> svgCell(24));
+        ruleKindColumn.setCellValueFactory(data -> data.getValue().kindProperty());
+        rulePatternColumn.setCellValueFactory(data -> data.getValue().patternProperty());
+        ruleIconColumn.setCellValueFactory(data -> data.getValue().iconProperty());
+        ruleSourceColumn.setCellValueFactory(data -> data.getValue().sourceProperty());
+
+        ruleKindCombo.setItems(FXCollections.observableArrayList("extension", "name", "name-contains"));
+        ruleKindCombo.getSelectionModel().select("extension");
+        ruleIconCombo.setItems(FXCollections.observableArrayList(iconSettingsService.getAvailableIcons()));
+        if (!ruleIconCombo.getItems().isEmpty()) {
+            ruleIconCombo.getSelectionModel().selectFirst();
+        }
+
+        reloadIconRules();
+    }
+
+    private <T> TableCell<T, String> svgCell(double size) {
+        return new TableCell<>() {
+            @Override
+            protected void updateItem(String iconPath, boolean empty) {
+                super.updateItem(iconPath, empty);
+
+                if (empty || iconPath == null || iconPath.isBlank()) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+
+                setText(null);
+                setGraphic(svgIconFactory.createIcon(iconPath, size));
+            }
+        };
     }
 
     private void configureEvents() {
@@ -226,6 +309,46 @@ public class MainController {
         }
     }
 
+    @FXML
+    private void chooseExternalIcon() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Выберите SVG-иконку");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("SVG", "*.svg"));
+
+        java.io.File selected = chooser.showOpenDialog(iconRuleTable.getScene().getWindow());
+        if (selected != null) {
+            ruleIconCombo.setValue(selected.toPath().toString());
+            settingsStatusLabel.setText("Выбрана внешняя иконка");
+        }
+    }
+
+    @FXML
+    private void addIconRule() {
+        String kind = ruleKindCombo.getValue();
+        String pattern = rulePatternField.getText();
+        String icon = ruleIconCombo.getValue();
+
+        if (kind == null || pattern == null || pattern.isBlank() || icon == null || icon.isBlank()) {
+            dialogManager.warning("Правило не добавлено", "Укажите тип правила, значение и иконку.");
+            return;
+        }
+
+        try {
+            iconSettingsService.addUserRule(kind, pattern, icon);
+            rulePatternField.clear();
+            reloadIconRules();
+            refreshDirectory();
+            settingsStatusLabel.setText("Правило добавлено");
+        } catch (IOException exception) {
+            dialogManager.error("Ошибка сохранения", exception.getMessage());
+        }
+    }
+
+    private void reloadIconRules() {
+        iconRules.setAll(iconSettingsService.getRules());
+        iconRuleTable.setItems(iconRules);
+    }
+
     private void openPathFromField() {
         Path path = Path.of(pathField.getText().trim());
         if (!Files.isDirectory(path)) {
@@ -241,6 +364,7 @@ public class MainController {
     private void applySearch() {
         List<FileTableModel> filtered = searchService.filterByName(directoryItems, searchField.getText());
         visibleItems.setAll(filtered);
+        fileTable.refresh();
         statusLabel.setText("Элементов: " + filtered.size());
     }
 
