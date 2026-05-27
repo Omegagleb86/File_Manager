@@ -88,10 +88,6 @@
     @apply px-3 py-2 bg-red-100 rounded-md text-fill-red-900;
 }
 
-.icon-button {
-    @apply p-2;
-}
-
 .address-field {
     @apply px-3 py-2 bg-gray-200 rounded-md text-fill-gray-800;
 }
@@ -964,4 +960,21 @@
 .theme-bearded-oled .file-table .drag-target,
 .theme-bearded-oled .file-table .drag-target .table-cell {
     @apply bg-zinc-700 text-fill-zinc-50;
+}
+
+.icon-button,
+.icon-button:hover,
+.icon-button:focused,
+.icon-button:armed,
+.icon-button:pressed,
+.icon-button:disabled {
+    -fx-padding: 8px;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-effect: null;
+    -fx-opacity: 1;
+    -fx-cursor: hand;
 }

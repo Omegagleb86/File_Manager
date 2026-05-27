@@ -3461,7 +3461,7 @@
 /* Background Utilities */
 
 .bg-transparent {
-    -fx-background-color: transparent;
+    -fx-background-color: transparent !important;
 }
 
 .bg-black {
