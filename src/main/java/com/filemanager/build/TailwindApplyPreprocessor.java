@@ -22,9 +22,9 @@ public class TailwindApplyPreprocessor {
     private static final Pattern APPLY_PATTERN = Pattern.compile("@apply\\s+([^;]+);");
 
     public static void main(String[] args) throws IOException {
-        Path tailwindPath = args.length > 0 ? Path.of(args[0]) : Path.of("tailwind-utilities.css");
-        Path inputPath = args.length > 1 ? Path.of(args[1]) : Path.of("style.css");
-        Path outputPath = args.length > 2 ? Path.of(args[2]) : Path.of("build", "final_style.css");
+        Path tailwindPath = args.length > 0 ? Path.of(args[0]) : Path.of("src", "main", "styles", "tailwind-utilities.css");
+        Path inputPath = args.length > 1 ? Path.of(args[1]) : Path.of("src", "main", "styles", "style.css");
+        Path outputPath = args.length > 2 ? Path.of(args[2]) : Path.of("target", "generated-resources", "com", "filemanager", "styles", "final_style.css");
 
         TailwindApplyPreprocessor preprocessor = new TailwindApplyPreprocessor();
         preprocessor.process(tailwindPath, inputPath, outputPath);

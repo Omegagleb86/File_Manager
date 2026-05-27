@@ -24,23 +24,22 @@
                 <BorderPane>
                     <top>
                         <VBox spacing="8" styleClass="header">
-                            <HBox spacing="8" styleClass="navigation-bar">
-                                <Button fx:id="backButton" text="Назад" onAction="#goBack" styleClass="toolbar-button"/>
-                                <Button fx:id="forwardButton" text="Вперёд" onAction="#goForward" styleClass="toolbar-button"/>
-                                <Button text="Домой" onAction="#goHome" styleClass="toolbar-button"/>
-                                <Button text="Обновить" onAction="#refreshDirectory" styleClass="toolbar-button"/>
-                                <TextField fx:id="pathField" HBox.hgrow="ALWAYS" promptText="Путь к папке" styleClass="address-field"/>
-                            </HBox>
-
                             <HBox spacing="8" styleClass="action-bar">
-                                <Button text="Файл" onAction="#createFile" styleClass="primary-button"/>
-                                <Button text="Папка" onAction="#createDirectory" styleClass="primary-button"/>
-                                <Button text="Открыть" onAction="#openSelected" styleClass="toolbar-button"/>
+                                <Button fx:id="backButton" text="Назад" onAction="#goBack" styleClass="toolbar-button icon-button"/>
+                                <Button fx:id="forwardButton" text="Вперёд" onAction="#goForward" styleClass="toolbar-button icon-button"/>
+                                <Button fx:id="homeButton" text="Домой" onAction="#goHome" styleClass="toolbar-button icon-button"/>
+                                <Button fx:id="refreshButton" text="Обновить" onAction="#refreshDirectory" styleClass="toolbar-button icon-button"/>
+                                <Button fx:id="createFileButton" text="Файл" onAction="#createFile" styleClass="primary-button icon-button"/>
+                                <Button fx:id="createDirectoryButton" text="Папка" onAction="#createDirectory" styleClass="primary-button icon-button"/>
                                 <Button text="Копировать" onAction="#copySelected" styleClass="toolbar-button"/>
                                 <Button text="Переместить" onAction="#moveSelected" styleClass="toolbar-button"/>
-                                <Button text="Переименовать" onAction="#renameSelected" styleClass="toolbar-button"/>
+                                <Button fx:id="renameButton" text="Переименовать" onAction="#renameSelected" styleClass="toolbar-button icon-button"/>
                                 <Button text="Удалить" onAction="#deleteSelected" styleClass="danger-button"/>
-                                <TextField fx:id="searchField" HBox.hgrow="ALWAYS" promptText="Поиск" styleClass="search-field"/>
+                            </HBox>
+
+                            <HBox spacing="8" styleClass="path-search-bar">
+                                <TextField fx:id="pathField" HBox.hgrow="ALWAYS" promptText="Путь к папке" styleClass="address-field"/>
+                                <TextField fx:id="searchField" prefWidth="320" promptText="Поиск" styleClass="search-field"/>
                             </HBox>
                         </VBox>
                     </top>

@@ -21,6 +21,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.KeyCode;
@@ -63,6 +64,21 @@ public class MainController {
 
     @FXML
     private Button forwardButton;
+
+    @FXML
+    private Button homeButton;
+
+    @FXML
+    private Button refreshButton;
+
+    @FXML
+    private Button createFileButton;
+
+    @FXML
+    private Button createDirectoryButton;
+
+    @FXML
+    private Button renameButton;
 
     @FXML
     private TextField pathField;
@@ -136,6 +152,7 @@ public class MainController {
         configureTable();
         configureSettings();
         configureCustomization();
+        configureFunctionIcons();
         configureEvents();
         refreshDirectory();
     }
@@ -238,6 +255,27 @@ public class MainController {
         String selectedTheme = themeClasses.containsKey(savedTheme) ? savedTheme : DEFAULT_THEME_COLOR;
         themeColorCombo.getSelectionModel().select(selectedTheme);
         applyThemeClass(selectedTheme);
+    }
+
+    private void configureFunctionIcons() {
+        setButtonIcon(backButton, "/com/filemanager/images/functions/back-svgrepo-com.svg", "Назад", false);
+        setButtonIcon(forwardButton, "/com/filemanager/images/functions/back-svgrepo-com.svg", "Вперёд", true);
+        setButtonIcon(homeButton, "/com/filemanager/images/functions/home-svgrepo-com.svg", "Домой", false);
+        setButtonIcon(refreshButton, "/com/filemanager/images/functions/reload-svgrepo-com.svg", "Обновить", false);
+        setButtonIcon(createFileButton, "/com/filemanager/images/functions/file-plus-svgrepo-com.svg", "Создать файл", false);
+        setButtonIcon(createDirectoryButton, "/com/filemanager/images/functions/folder-svgrepo-com.svg", "Создать папку", false);
+        setButtonIcon(renameButton, "/com/filemanager/images/functions/rename-svgrepo-com.svg", "Переименовать", false);
+    }
+
+    private void setButtonIcon(Button button, String iconPath, String tooltip, boolean mirror) {
+        var icon = svgIconFactory.createIcon(iconPath, 20);
+        if (mirror) {
+            icon.setScaleX(-1);
+        }
+
+        button.setText(null);
+        button.setGraphic(icon);
+        button.setTooltip(new Tooltip(tooltip));
     }
 
     private <T> TableCell<T, String> svgCell(double size) {
