@@ -71,7 +71,7 @@
                             <top>
                                 <VBox spacing="8" styleClass="settings-header">
                                     <Label text="Иконки файлов" styleClass="settings-title"/>
-                                    <Label text="Правила применяются по имени, части имени или расширению. Для файлов с tailwind в названии всегда выбирается Tailwind SVG." styleClass="settings-description"/>
+                                    <!-- <Label text="Правила применяются по имени, части имени или расширению. Для файлов с tailwind в названии всегда выбирается Tailwind SVG." styleClass="settings-description"/> -->
                                 </VBox>
                             </top>
 
@@ -108,7 +108,7 @@
                         <VBox spacing="12" styleClass="settings-form">
                             <VBox spacing="8" styleClass="settings-header">
                                 <Label text="Цветовая тема" styleClass="settings-title"/>
-                                <Label text="Выберите базовый цвет. Фон, панели, кнопки и связанные элементы изменятся через Tailwind-классы." styleClass="settings-description"/>
+                                <!-- <Label text="Выберите базовый цвет. Фон, панели, кнопки и связанные элементы изменятся через Tailwind-классы." styleClass="settings-description"/> -->
                             </VBox>
                             <HBox spacing="8">
                                 <ComboBox fx:id="themeColorCombo" prefWidth="220" onAction="#applyThemeColor"/>
