@@ -9,6 +9,7 @@ import com.filemanager.service.SearchService;
 import com.filemanager.service.SettingsManager;
 import com.filemanager.util.DialogManager;
 import com.filemanager.util.SvgIconFactory;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -155,6 +156,14 @@ public class MainController {
         configureFunctionIcons();
         configureEvents();
         refreshDirectory();
+        scheduleStartupRefresh();
+    }
+
+    private void scheduleStartupRefresh() {
+        Platform.runLater(() -> {
+            refreshDirectory();
+            fileTable.refresh();
+        });
     }
 
     private void configureTable() {
