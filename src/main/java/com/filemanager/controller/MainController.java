@@ -309,6 +309,13 @@ public class MainController {
             }
         });
 
+        fileTable.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.DELETE) {
+                deleteSelected();
+                event.consume();
+            }
+        });
+
         searchField.textProperty().addListener((observable, oldValue, newValue) -> applySearch());
     }
 

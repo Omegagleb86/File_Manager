@@ -93,11 +93,11 @@
 }
 
 .address-field {
-    @apply px-3 py-2 bg-gray-200 border border-gray-400 rounded-md text-fill-gray-800;
+    @apply px-3 py-2 bg-gray-200 rounded-md text-fill-gray-800;
 }
 
 .search-field {
-    @apply px-3 py-2 bg-gray-200 border border-gray-400 rounded-md text-fill-gray-800;
+    @apply px-3 py-2 bg-gray-200 rounded-md text-fill-gray-800;
 }
 
 .file-table {
@@ -166,7 +166,7 @@
 
 .theme-gray .address-field,
 .theme-gray .search-field {
-    @apply bg-gray-200 border-gray-400 text-fill-gray-800;
+    @apply bg-gray-200 text-fill-gray-800;
 }
 
 .theme-gray .file-table {
@@ -226,7 +226,7 @@
 
 .theme-blue .address-field,
 .theme-blue .search-field {
-    @apply bg-blue-200 border-blue-400 text-fill-blue-900;
+    @apply bg-blue-200 text-fill-blue-900;
 }
 
 .theme-blue .file-table {
@@ -286,7 +286,7 @@
 
 .theme-emerald .address-field,
 .theme-emerald .search-field {
-    @apply bg-emerald-200 border-emerald-400 text-fill-emerald-900;
+    @apply bg-emerald-200 text-fill-emerald-900;
 }
 
 .theme-emerald .file-table {
@@ -346,7 +346,7 @@
 
 .theme-violet .address-field,
 .theme-violet .search-field {
-    @apply bg-violet-200 border-violet-400 text-fill-violet-900;
+    @apply bg-violet-200 text-fill-violet-900;
 }
 
 .theme-violet .file-table {
@@ -406,7 +406,7 @@
 
 .theme-rose .address-field,
 .theme-rose .search-field {
-    @apply bg-rose-200 border-rose-400 text-fill-rose-900;
+    @apply bg-rose-200 text-fill-rose-900;
 }
 
 .theme-rose .file-table {
@@ -466,7 +466,7 @@
 
 .theme-amber .address-field,
 .theme-amber .search-field {
-    @apply bg-amber-200 border-amber-400 text-fill-amber-900;
+    @apply bg-amber-200 text-fill-amber-900;
 }
 
 .theme-amber .file-table {
@@ -532,7 +532,7 @@
 
 .theme-bearded-oceanic .address-field,
 .theme-bearded-oceanic .search-field {
-    @apply bg-slate-800 border-cyan-700 text-fill-cyan-100;
+    @apply bg-slate-800 text-fill-cyan-100;
 }
 
 .theme-bearded-oceanic .file-table {
@@ -598,7 +598,7 @@
 
 .theme-bearded-coffee .address-field,
 .theme-bearded-coffee .search-field {
-    @apply bg-stone-800 border-amber-700 text-fill-amber-100;
+    @apply bg-stone-800 text-fill-amber-100;
 }
 
 .theme-bearded-coffee .file-table {
@@ -664,7 +664,7 @@
 
 .theme-bearded-earth .address-field,
 .theme-bearded-earth .search-field {
-    @apply bg-stone-800 border-lime-700 text-fill-lime-100;
+    @apply bg-stone-800 text-fill-lime-100;
 }
 
 .theme-bearded-earth .file-table {
@@ -730,7 +730,7 @@
 
 .theme-bearded-monokai .address-field,
 .theme-bearded-monokai .search-field {
-    @apply bg-zinc-800 border-lime-700 text-fill-yellow-100;
+    @apply bg-zinc-800 text-fill-yellow-100;
 }
 
 .theme-bearded-monokai .file-table {
@@ -796,7 +796,7 @@
 
 .theme-bearded-ruby .address-field,
 .theme-bearded-ruby .search-field {
-    @apply bg-zinc-800 border-rose-700 text-fill-rose-100;
+    @apply bg-zinc-800 text-fill-rose-100;
 }
 
 .theme-bearded-ruby .file-table {
@@ -862,7 +862,7 @@
 
 .theme-bearded-gold .address-field,
 .theme-bearded-gold .search-field {
-    @apply bg-neutral-800 border-yellow-700 text-fill-yellow-100;
+    @apply bg-neutral-800 text-fill-yellow-100;
 }
 
 .theme-bearded-gold .file-table {
@@ -928,7 +928,7 @@
 
 .theme-bearded-oled .address-field,
 .theme-bearded-oled .search-field {
-    @apply bg-zinc-900 border-zinc-700 text-fill-zinc-100;
+    @apply bg-zinc-900 text-fill-zinc-100;
 }
 
 .theme-bearded-oled .file-table {

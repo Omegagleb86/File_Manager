@@ -34,7 +34,6 @@
                                 <Button text="Копировать" onAction="#copySelected" styleClass="toolbar-button"/>
                                 <Button text="Переместить" onAction="#moveSelected" styleClass="toolbar-button"/>
                                 <Button fx:id="renameButton" text="Переименовать" onAction="#renameSelected" styleClass="toolbar-button icon-button"/>
-                                <Button text="Удалить" onAction="#deleteSelected" styleClass="danger-button"/>
                             </HBox>
 
                             <HBox spacing="8" styleClass="path-search-bar">
