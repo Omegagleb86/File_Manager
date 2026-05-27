@@ -2,109 +2,109 @@
   {
     "kind": "folder",
     "pattern": "*",
-    "icon": "/com/filemanager/images/folder-2-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/folder-2-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "name-contains",
     "pattern": "tailwind",
-    "icon": "/com/filemanager/images/tailwind-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/tailwind-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "java",
-    "icon": "/com/filemanager/images/java-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/java-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "js",
-    "icon": "/com/filemanager/images/js-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/js-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "ts",
-    "icon": "/com/filemanager/images/typescript-official-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/typescript-official-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "css",
-    "icon": "/com/filemanager/images/css-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/icons/css-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "md",
-    "icon": "/com/filemanager/images/markdown-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/markdown-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "py",
-    "icon": "/com/filemanager/images/python-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/python-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "php",
-    "icon": "/com/filemanager/images/php-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/php-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "rb",
-    "icon": "/com/filemanager/images/ruby-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/ruby-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "rs",
-    "icon": "/com/filemanager/images/rust-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/rust-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "go",
-    "icon": "/com/filemanager/images/go-aqua-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/go-aqua-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "cpp",
-    "icon": "/com/filemanager/images/cpp3-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/cpp3-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "cs",
-    "icon": "/com/filemanager/images/csharp2-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/csharp2-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "extension",
     "pattern": "vue",
-    "icon": "/com/filemanager/images/vue-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/vue-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "name-contains",
     "pattern": "react",
-    "icon": "/com/filemanager/images/reactjs-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/reactjs-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "name-contains",
     "pattern": "vite",
-    "icon": "/com/filemanager/images/vite-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/vite-svgrepo-com.svg",
     "source": "preset"
   },
   {
     "kind": "name-contains",
     "pattern": "git",
-    "icon": "/com/filemanager/images/git-svgrepo-com.svg",
+    "icon": "/com/filemanager/images/icons/git-svgrepo-com.svg",
     "source": "preset"
   }
 ]
