@@ -100,6 +100,11 @@
     @apply text-fill-gray-900;
 }
 
+.file-table .drag-target,
+.file-table .drag-target .table-cell {
+    @apply bg-blue-200 text-fill-blue-900;
+}
+
 .status-bar {
     @apply p-2 bg-gray-100 border border-gray-200;
 }
@@ -180,6 +185,11 @@
     @apply bg-gray-900 text-fill-white;
 }
 
+.theme-gray .file-table .drag-target,
+.theme-gray .file-table .drag-target .table-cell {
+    @apply bg-blue-200 text-fill-blue-900;
+}
+
 .theme-blue .header,
 .theme-blue .navigation-bar,
 .theme-blue .action-bar,
@@ -227,6 +237,11 @@
 .theme-blue .file-table .table-row-cell:selected,
 .theme-blue .file-table .table-row-cell:selected .table-cell {
     @apply bg-blue-900 text-fill-white;
+}
+
+.theme-blue .file-table .drag-target,
+.theme-blue .file-table .drag-target .table-cell {
+    @apply bg-blue-300 text-fill-blue-900;
 }
 
 .theme-emerald .header,
@@ -278,6 +293,11 @@
     @apply bg-emerald-900 text-fill-white;
 }
 
+.theme-emerald .file-table .drag-target,
+.theme-emerald .file-table .drag-target .table-cell {
+    @apply bg-emerald-300 text-fill-emerald-900;
+}
+
 .theme-violet .header,
 .theme-violet .navigation-bar,
 .theme-violet .action-bar,
@@ -325,6 +345,11 @@
 .theme-violet .file-table .table-row-cell:selected,
 .theme-violet .file-table .table-row-cell:selected .table-cell {
     @apply bg-violet-900 text-fill-white;
+}
+
+.theme-violet .file-table .drag-target,
+.theme-violet .file-table .drag-target .table-cell {
+    @apply bg-violet-300 text-fill-violet-900;
 }
 
 .theme-rose .header,
@@ -376,6 +401,11 @@
     @apply bg-rose-900 text-fill-white;
 }
 
+.theme-rose .file-table .drag-target,
+.theme-rose .file-table .drag-target .table-cell {
+    @apply bg-rose-300 text-fill-rose-900;
+}
+
 .theme-amber .header,
 .theme-amber .navigation-bar,
 .theme-amber .action-bar,
@@ -423,6 +453,11 @@
 .theme-amber .file-table .table-row-cell:selected,
 .theme-amber .file-table .table-row-cell:selected .table-cell {
     @apply bg-amber-900 text-fill-white;
+}
+
+.theme-amber .file-table .drag-target,
+.theme-amber .file-table .drag-target .table-cell {
+    @apply bg-amber-300 text-fill-amber-900;
 }
 
 .theme-bearded-oceanic .header,
@@ -480,6 +515,11 @@
     @apply bg-cyan-800 text-fill-white;
 }
 
+.theme-bearded-oceanic .file-table .drag-target,
+.theme-bearded-oceanic .file-table .drag-target .table-cell {
+    @apply bg-cyan-700 text-fill-cyan-50;
+}
+
 .theme-bearded-coffee .header,
 .theme-bearded-coffee .navigation-bar,
 .theme-bearded-coffee .action-bar,
@@ -533,6 +573,11 @@
 .theme-bearded-coffee .file-table .table-row-cell:selected,
 .theme-bearded-coffee .file-table .table-row-cell:selected .table-cell {
     @apply bg-amber-800 text-fill-white;
+}
+
+.theme-bearded-coffee .file-table .drag-target,
+.theme-bearded-coffee .file-table .drag-target .table-cell {
+    @apply bg-amber-700 text-fill-amber-50;
 }
 
 .theme-bearded-earth .header,
@@ -590,6 +635,11 @@
     @apply bg-lime-800 text-fill-white;
 }
 
+.theme-bearded-earth .file-table .drag-target,
+.theme-bearded-earth .file-table .drag-target .table-cell {
+    @apply bg-lime-700 text-fill-lime-50;
+}
+
 .theme-bearded-monokai .header,
 .theme-bearded-monokai .navigation-bar,
 .theme-bearded-monokai .action-bar,
@@ -643,6 +693,11 @@
 .theme-bearded-monokai .file-table .table-row-cell:selected,
 .theme-bearded-monokai .file-table .table-row-cell:selected .table-cell {
     @apply bg-lime-800 text-fill-white;
+}
+
+.theme-bearded-monokai .file-table .drag-target,
+.theme-bearded-monokai .file-table .drag-target .table-cell {
+    @apply bg-lime-700 text-fill-lime-50;
 }
 
 .theme-bearded-ruby .header,
@@ -700,6 +755,11 @@
     @apply bg-rose-800 text-fill-white;
 }
 
+.theme-bearded-ruby .file-table .drag-target,
+.theme-bearded-ruby .file-table .drag-target .table-cell {
+    @apply bg-rose-700 text-fill-rose-50;
+}
+
 .theme-bearded-gold .header,
 .theme-bearded-gold .navigation-bar,
 .theme-bearded-gold .action-bar,
@@ -755,6 +815,11 @@
     @apply bg-yellow-800 text-fill-white;
 }
 
+.theme-bearded-gold .file-table .drag-target,
+.theme-bearded-gold .file-table .drag-target .table-cell {
+    @apply bg-yellow-700 text-fill-yellow-50;
+}
+
 .theme-bearded-oled .header,
 .theme-bearded-oled .navigation-bar,
 .theme-bearded-oled .action-bar,
@@ -808,4 +873,9 @@
 .theme-bearded-oled .file-table .table-row-cell:selected,
 .theme-bearded-oled .file-table .table-row-cell:selected .table-cell {
     @apply bg-zinc-700 text-fill-white;
+}
+
+.theme-bearded-oled .file-table .drag-target,
+.theme-bearded-oled .file-table .drag-target .table-cell {
+    @apply bg-zinc-700 text-fill-zinc-50;
 }

@@ -18,9 +18,13 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.Dragboard;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.TransferMode;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
@@ -36,6 +40,7 @@ import java.util.Map;
 public class MainController {
 
     private static final String DEFAULT_THEME_COLOR = "Серый";
+    private static final String DRAG_ACTIVE_CLASS = "drag-target";
 
     private final FileManagerService fileManagerService = new FileManagerService();
     private final SearchService searchService = new SearchService();
@@ -149,6 +154,67 @@ public class MainController {
         pathColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPath().toString()));
 
         fileTable.setItems(visibleItems);
+        configureFileDragAndDrop();
+    }
+
+    private void configureFileDragAndDrop() {
+        fileTable.setRowFactory(table -> {
+            TableRow<FileTableModel> row = new TableRow<>();
+
+            row.setOnDragDetected(event -> {
+                if (row.isEmpty()) {
+                    return;
+                }
+
+                FileTableModel draggedItem = row.getItem();
+                Dragboard dragboard = row.startDragAndDrop(TransferMode.MOVE);
+                ClipboardContent content = new ClipboardContent();
+                content.putString(draggedItem.getPath().toString());
+                dragboard.setContent(content);
+                row.setOpacity(0.65);
+                event.consume();
+            });
+
+            row.setOnDragOver(event -> {
+                Dragboard dragboard = event.getDragboard();
+                FileTableModel targetItem = row.getItem();
+
+                if (dragboard.hasString() && canMoveToTarget(dragboard.getString(), targetItem)) {
+                    event.acceptTransferModes(TransferMode.MOVE);
+                    addDragTargetStyle(row);
+                }
+
+                event.consume();
+            });
+
+            row.setOnDragExited(event -> {
+                removeDragTargetStyle(row);
+                event.consume();
+            });
+
+            row.setOnDragDropped(event -> {
+                Dragboard dragboard = event.getDragboard();
+                FileTableModel targetItem = row.getItem();
+                boolean completed = false;
+
+                if (dragboard.hasString() && canMoveToTarget(dragboard.getString(), targetItem)) {
+                    Path source = Path.of(dragboard.getString());
+                    Path targetDirectory = targetItem.getPath();
+                    completed = moveDraggedItem(source, targetDirectory);
+                }
+
+                removeDragTargetStyle(row);
+                event.setDropCompleted(completed);
+                event.consume();
+            });
+
+            row.setOnDragDone(event -> {
+                row.setOpacity(1.0);
+                event.consume();
+            });
+
+            return row;
+        });
     }
 
     private void configureSettings() {
@@ -382,6 +448,49 @@ public class MainController {
     private void reloadIconRules() {
         iconRules.setAll(iconSettingsService.getRules());
         iconRuleTable.setItems(iconRules);
+    }
+
+    private boolean canMoveToTarget(String sourceValue, FileTableModel targetItem) {
+        if (sourceValue == null || sourceValue.isBlank() || targetItem == null || !targetItem.isDirectory()) {
+            return false;
+        }
+
+        Path source = Path.of(sourceValue);
+        Path targetDirectory = targetItem.getPath();
+
+        if (source.equals(targetDirectory)) {
+            return false;
+        }
+
+        Path sourceParent = source.getParent();
+        if (sourceParent != null && sourceParent.equals(targetDirectory)) {
+            return false;
+        }
+
+        return !targetDirectory.startsWith(source);
+    }
+
+    private boolean moveDraggedItem(Path source, Path targetDirectory) {
+        try {
+            Path result = fileManagerService.move(source, targetDirectory);
+            refreshDirectory();
+            statusLabel.setText("Перемещено в папку: " + result.getParent());
+            return true;
+        } catch (IOException exception) {
+            dialogManager.error("Ошибка перемещения", exception.getMessage());
+            statusLabel.setText("Перемещение не выполнено");
+            return false;
+        }
+    }
+
+    private void addDragTargetStyle(TableRow<FileTableModel> row) {
+        if (!row.getStyleClass().contains(DRAG_ACTIVE_CLASS)) {
+            row.getStyleClass().add(DRAG_ACTIVE_CLASS);
+        }
+    }
+
+    private void removeDragTargetStyle(TableRow<FileTableModel> row) {
+        row.getStyleClass().remove(DRAG_ACTIVE_CLASS);
     }
 
     private void applyThemeClass(String selectedTheme) {
