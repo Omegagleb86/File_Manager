@@ -398,6 +398,13 @@ public class MainController {
         themes.put("Фиолетовый", "theme-violet");
         themes.put("Розовый", "theme-rose");
         themes.put("Янтарный", "theme-amber");
+        themes.put("Bearded Oceanic", "theme-bearded-oceanic");
+        themes.put("Bearded Coffee", "theme-bearded-coffee");
+        themes.put("Bearded Earth", "theme-bearded-earth");
+        themes.put("Bearded Monokai", "theme-bearded-monokai");
+        themes.put("Bearded Ruby", "theme-bearded-ruby");
+        themes.put("Bearded Gold", "theme-bearded-gold");
+        themes.put("Bearded OLED", "theme-bearded-oled");
         return themes;
     }
 

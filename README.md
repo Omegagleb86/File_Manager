@@ -39,15 +39,12 @@ file-manager/
 ├── pom.xml
 ├── README.md
 ├── src/
-│   ├── build/
-│   │   └── java/
-│   │       └── com/filemanager/build/
-│   │           └── TailwindApplyPreprocessor.java
 │   └── main/
 │       ├── java/
 │       │   ├── module-info.java
 │       │   └── com/filemanager/
 │       │       ├── Main.java
+│       │       ├── build/TailwindApplyPreprocessor.java
 │       │       ├── controller/MainController.java
 │       │       ├── model/FileTableModel.java
 │       │       ├── model/IconRule.java
@@ -119,7 +116,7 @@ file-manager/
 }
 ```
 
-Препроцессор [TailwindApplyPreprocessor.java](src/build/java/com/filemanager/build/TailwindApplyPreprocessor.java) читает:
+Препроцессор [TailwindApplyPreprocessor.java](src/main/java/com/filemanager/build/TailwindApplyPreprocessor.java) читает:
 
 ```text
 src/main/styles/tailwind-utilities.css
@@ -137,7 +134,7 @@ Maven запускает этот шаг автоматически на фаз�
 Ручной запуск:
 
 ```bash
-javac -d target/preprocessor-classes src/build/java/com/filemanager/build/TailwindApplyPreprocessor.java
+javac -d target/preprocessor-classes src/main/java/com/filemanager/build/TailwindApplyPreprocessor.java
 java -cp target/preprocessor-classes com.filemanager.build.TailwindApplyPreprocessor src/main/styles/tailwind-utilities.css src/main/styles/style.css target/generated-resources/com/filemanager/styles/final_style.css
 ```
 
@@ -193,6 +190,13 @@ src/main/resources/com/filemanager/config/icon-rules.json
 - `Фиолетовый`;
 - `Розовый`;
 - `Янтарный`.
+- `Bearded Oceanic`;
+- `Bearded Coffee`;
+- `Bearded Earth`;
+- `Bearded Monokai`;
+- `Bearded Ruby`;
+- `Bearded Gold`;
+- `Bearded OLED`.
 
 Контроллер добавляет корневому контейнеру класс темы, например `theme-blue`. В `src/main/styles/style.css` для этих классов описаны связанные элементы интерфейса:
 
@@ -208,6 +212,8 @@ src/main/resources/com/filemanager/config/icon-rules.json
 ```
 
 После обработки препроцессором эти `@apply` превращаются в обычные JavaFX CSS-свойства в `final_style.css`. Поэтому один выбранный цвет меняет фон, панели, кнопки и другие связанные элементы темы.
+
+Таблицы файлов и правил иконок специально оформлены как более тёмная поверхность выбранной темы: отдельно окрашиваются `TableView`, заголовки колонок, строки, ячейки и выбранная строка. Семейство `Bearded` вдохновлено расширением VS Code `Bearded Theme`, где есть варианты Oceanic, Coffee, Earth, Monokai, Black & Ruby, Black & Gold и OLED.
 
 ## Иконка приложения
 

@@ -71,8 +71,9 @@
                         <configuration>
                             <target>
                                 <mkdir dir="${project.build.directory}/preprocessor-classes"/>
-                                <javac srcdir="${project.basedir}/src/build/java"
+                                <javac srcdir="${project.basedir}/src/main/java"
                                        destdir="${project.build.directory}/preprocessor-classes"
+                                       includes="com/filemanager/build/TailwindApplyPreprocessor.java"
                                        includeantruntime="false"
                                        source="17"
                                        target="17"/>

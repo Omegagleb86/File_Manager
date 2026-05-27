@@ -28,6 +28,34 @@
     @apply bg-amber-50;
 }
 
+.theme-bearded-oceanic {
+    @apply bg-slate-900;
+}
+
+.theme-bearded-coffee {
+    @apply bg-stone-900;
+}
+
+.theme-bearded-earth {
+    @apply bg-stone-900;
+}
+
+.theme-bearded-monokai {
+    @apply bg-zinc-900;
+}
+
+.theme-bearded-ruby {
+    @apply bg-zinc-900;
+}
+
+.theme-bearded-gold {
+    @apply bg-neutral-900;
+}
+
+.theme-bearded-oled {
+    @apply bg-black;
+}
+
 .header {
     @apply p-4 bg-gray-100 border border-gray-300 rounded-md;
 }
@@ -66,6 +94,10 @@
 
 .file-table {
     @apply bg-white border border-gray-200;
+}
+
+.file-table .table-cell {
+    @apply text-fill-gray-900;
 }
 
 .status-bar {
@@ -118,6 +150,36 @@
     @apply bg-blue-100 text-fill-blue-900;
 }
 
+.theme-gray .file-table {
+    @apply bg-gray-700 border-gray-700;
+}
+
+.theme-gray .file-table .column-header,
+.theme-gray .file-table .column-header-background,
+.theme-gray .file-table .filler {
+    @apply bg-gray-800;
+}
+
+.theme-gray .file-table .column-header .label,
+.theme-gray .file-table .table-cell {
+    @apply text-fill-white;
+}
+
+.theme-gray .file-table .table-row-cell,
+.theme-gray .file-table .table-cell {
+    @apply bg-gray-700;
+}
+
+.theme-gray .file-table .table-row-cell:odd,
+.theme-gray .file-table .table-row-cell:odd .table-cell {
+    @apply bg-gray-600;
+}
+
+.theme-gray .file-table .table-row-cell:selected,
+.theme-gray .file-table .table-row-cell:selected .table-cell {
+    @apply bg-gray-900 text-fill-white;
+}
+
 .theme-blue .header,
 .theme-blue .navigation-bar,
 .theme-blue .action-bar,
@@ -135,6 +197,36 @@
 .theme-blue .toolbar-button,
 .theme-blue .primary-button {
     @apply bg-blue-200 text-fill-blue-900;
+}
+
+.theme-blue .file-table {
+    @apply bg-blue-700 border-blue-700;
+}
+
+.theme-blue .file-table .column-header,
+.theme-blue .file-table .column-header-background,
+.theme-blue .file-table .filler {
+    @apply bg-blue-800;
+}
+
+.theme-blue .file-table .column-header .label,
+.theme-blue .file-table .table-cell {
+    @apply text-fill-white;
+}
+
+.theme-blue .file-table .table-row-cell,
+.theme-blue .file-table .table-cell {
+    @apply bg-blue-700;
+}
+
+.theme-blue .file-table .table-row-cell:odd,
+.theme-blue .file-table .table-row-cell:odd .table-cell {
+    @apply bg-blue-600;
+}
+
+.theme-blue .file-table .table-row-cell:selected,
+.theme-blue .file-table .table-row-cell:selected .table-cell {
+    @apply bg-blue-900 text-fill-white;
 }
 
 .theme-emerald .header,
@@ -156,6 +248,36 @@
     @apply bg-emerald-200 text-fill-emerald-900;
 }
 
+.theme-emerald .file-table {
+    @apply bg-emerald-700 border-emerald-700;
+}
+
+.theme-emerald .file-table .column-header,
+.theme-emerald .file-table .column-header-background,
+.theme-emerald .file-table .filler {
+    @apply bg-emerald-800;
+}
+
+.theme-emerald .file-table .column-header .label,
+.theme-emerald .file-table .table-cell {
+    @apply text-fill-white;
+}
+
+.theme-emerald .file-table .table-row-cell,
+.theme-emerald .file-table .table-cell {
+    @apply bg-emerald-700;
+}
+
+.theme-emerald .file-table .table-row-cell:odd,
+.theme-emerald .file-table .table-row-cell:odd .table-cell {
+    @apply bg-emerald-600;
+}
+
+.theme-emerald .file-table .table-row-cell:selected,
+.theme-emerald .file-table .table-row-cell:selected .table-cell {
+    @apply bg-emerald-900 text-fill-white;
+}
+
 .theme-violet .header,
 .theme-violet .navigation-bar,
 .theme-violet .action-bar,
@@ -173,6 +295,36 @@
 .theme-violet .toolbar-button,
 .theme-violet .primary-button {
     @apply bg-violet-200 text-fill-violet-900;
+}
+
+.theme-violet .file-table {
+    @apply bg-violet-700 border-violet-700;
+}
+
+.theme-violet .file-table .column-header,
+.theme-violet .file-table .column-header-background,
+.theme-violet .file-table .filler {
+    @apply bg-violet-800;
+}
+
+.theme-violet .file-table .column-header .label,
+.theme-violet .file-table .table-cell {
+    @apply text-fill-white;
+}
+
+.theme-violet .file-table .table-row-cell,
+.theme-violet .file-table .table-cell {
+    @apply bg-violet-700;
+}
+
+.theme-violet .file-table .table-row-cell:odd,
+.theme-violet .file-table .table-row-cell:odd .table-cell {
+    @apply bg-violet-600;
+}
+
+.theme-violet .file-table .table-row-cell:selected,
+.theme-violet .file-table .table-row-cell:selected .table-cell {
+    @apply bg-violet-900 text-fill-white;
 }
 
 .theme-rose .header,
@@ -194,6 +346,36 @@
     @apply bg-rose-200 text-fill-rose-900;
 }
 
+.theme-rose .file-table {
+    @apply bg-rose-700 border-rose-700;
+}
+
+.theme-rose .file-table .column-header,
+.theme-rose .file-table .column-header-background,
+.theme-rose .file-table .filler {
+    @apply bg-rose-800;
+}
+
+.theme-rose .file-table .column-header .label,
+.theme-rose .file-table .table-cell {
+    @apply text-fill-white;
+}
+
+.theme-rose .file-table .table-row-cell,
+.theme-rose .file-table .table-cell {
+    @apply bg-rose-700;
+}
+
+.theme-rose .file-table .table-row-cell:odd,
+.theme-rose .file-table .table-row-cell:odd .table-cell {
+    @apply bg-rose-600;
+}
+
+.theme-rose .file-table .table-row-cell:selected,
+.theme-rose .file-table .table-row-cell:selected .table-cell {
+    @apply bg-rose-900 text-fill-white;
+}
+
 .theme-amber .header,
 .theme-amber .navigation-bar,
 .theme-amber .action-bar,
@@ -211,4 +393,419 @@
 .theme-amber .toolbar-button,
 .theme-amber .primary-button {
     @apply bg-amber-200 text-fill-amber-900;
+}
+
+.theme-amber .file-table {
+    @apply bg-amber-700 border-amber-700;
+}
+
+.theme-amber .file-table .column-header,
+.theme-amber .file-table .column-header-background,
+.theme-amber .file-table .filler {
+    @apply bg-amber-800;
+}
+
+.theme-amber .file-table .column-header .label,
+.theme-amber .file-table .table-cell {
+    @apply text-fill-white;
+}
+
+.theme-amber .file-table .table-row-cell,
+.theme-amber .file-table .table-cell {
+    @apply bg-amber-700;
+}
+
+.theme-amber .file-table .table-row-cell:odd,
+.theme-amber .file-table .table-row-cell:odd .table-cell {
+    @apply bg-amber-600;
+}
+
+.theme-amber .file-table .table-row-cell:selected,
+.theme-amber .file-table .table-row-cell:selected .table-cell {
+    @apply bg-amber-900 text-fill-white;
+}
+
+.theme-bearded-oceanic .header,
+.theme-bearded-oceanic .navigation-bar,
+.theme-bearded-oceanic .action-bar,
+.theme-bearded-oceanic .settings-header,
+.theme-bearded-oceanic .settings-form,
+.theme-bearded-oceanic .status-bar {
+    @apply bg-slate-800 border-cyan-700;
+}
+
+.theme-bearded-oceanic .main-tabs,
+.theme-bearded-oceanic .settings-tabs {
+    @apply bg-slate-900;
+}
+
+.theme-bearded-oceanic .toolbar-button,
+.theme-bearded-oceanic .primary-button {
+    @apply bg-cyan-700 text-fill-cyan-50;
+}
+
+.theme-bearded-oceanic .settings-title,
+.theme-bearded-oceanic .settings-description,
+.theme-bearded-oceanic .status-text {
+    @apply text-fill-cyan-100;
+}
+
+.theme-bearded-oceanic .file-table {
+    @apply bg-slate-900 border-cyan-700;
+}
+
+.theme-bearded-oceanic .file-table .column-header,
+.theme-bearded-oceanic .file-table .column-header-background,
+.theme-bearded-oceanic .file-table .filler {
+    @apply bg-cyan-900;
+}
+
+.theme-bearded-oceanic .file-table .column-header .label,
+.theme-bearded-oceanic .file-table .table-cell {
+    @apply text-fill-cyan-50;
+}
+
+.theme-bearded-oceanic .file-table .table-row-cell,
+.theme-bearded-oceanic .file-table .table-cell {
+    @apply bg-slate-900;
+}
+
+.theme-bearded-oceanic .file-table .table-row-cell:odd,
+.theme-bearded-oceanic .file-table .table-row-cell:odd .table-cell {
+    @apply bg-slate-800;
+}
+
+.theme-bearded-oceanic .file-table .table-row-cell:selected,
+.theme-bearded-oceanic .file-table .table-row-cell:selected .table-cell {
+    @apply bg-cyan-800 text-fill-white;
+}
+
+.theme-bearded-coffee .header,
+.theme-bearded-coffee .navigation-bar,
+.theme-bearded-coffee .action-bar,
+.theme-bearded-coffee .settings-header,
+.theme-bearded-coffee .settings-form,
+.theme-bearded-coffee .status-bar {
+    @apply bg-stone-800 border-amber-700;
+}
+
+.theme-bearded-coffee .main-tabs,
+.theme-bearded-coffee .settings-tabs {
+    @apply bg-stone-900;
+}
+
+.theme-bearded-coffee .toolbar-button,
+.theme-bearded-coffee .primary-button {
+    @apply bg-amber-700 text-fill-amber-50;
+}
+
+.theme-bearded-coffee .settings-title,
+.theme-bearded-coffee .settings-description,
+.theme-bearded-coffee .status-text {
+    @apply text-fill-amber-100;
+}
+
+.theme-bearded-coffee .file-table {
+    @apply bg-stone-900 border-amber-700;
+}
+
+.theme-bearded-coffee .file-table .column-header,
+.theme-bearded-coffee .file-table .column-header-background,
+.theme-bearded-coffee .file-table .filler {
+    @apply bg-amber-900;
+}
+
+.theme-bearded-coffee .file-table .column-header .label,
+.theme-bearded-coffee .file-table .table-cell {
+    @apply text-fill-amber-50;
+}
+
+.theme-bearded-coffee .file-table .table-row-cell,
+.theme-bearded-coffee .file-table .table-cell {
+    @apply bg-stone-900;
+}
+
+.theme-bearded-coffee .file-table .table-row-cell:odd,
+.theme-bearded-coffee .file-table .table-row-cell:odd .table-cell {
+    @apply bg-stone-800;
+}
+
+.theme-bearded-coffee .file-table .table-row-cell:selected,
+.theme-bearded-coffee .file-table .table-row-cell:selected .table-cell {
+    @apply bg-amber-800 text-fill-white;
+}
+
+.theme-bearded-earth .header,
+.theme-bearded-earth .navigation-bar,
+.theme-bearded-earth .action-bar,
+.theme-bearded-earth .settings-header,
+.theme-bearded-earth .settings-form,
+.theme-bearded-earth .status-bar {
+    @apply bg-stone-800 border-lime-700;
+}
+
+.theme-bearded-earth .main-tabs,
+.theme-bearded-earth .settings-tabs {
+    @apply bg-stone-900;
+}
+
+.theme-bearded-earth .toolbar-button,
+.theme-bearded-earth .primary-button {
+    @apply bg-lime-700 text-fill-lime-50;
+}
+
+.theme-bearded-earth .settings-title,
+.theme-bearded-earth .settings-description,
+.theme-bearded-earth .status-text {
+    @apply text-fill-lime-100;
+}
+
+.theme-bearded-earth .file-table {
+    @apply bg-stone-900 border-lime-700;
+}
+
+.theme-bearded-earth .file-table .column-header,
+.theme-bearded-earth .file-table .column-header-background,
+.theme-bearded-earth .file-table .filler {
+    @apply bg-lime-900;
+}
+
+.theme-bearded-earth .file-table .column-header .label,
+.theme-bearded-earth .file-table .table-cell {
+    @apply text-fill-lime-50;
+}
+
+.theme-bearded-earth .file-table .table-row-cell,
+.theme-bearded-earth .file-table .table-cell {
+    @apply bg-stone-900;
+}
+
+.theme-bearded-earth .file-table .table-row-cell:odd,
+.theme-bearded-earth .file-table .table-row-cell:odd .table-cell {
+    @apply bg-stone-800;
+}
+
+.theme-bearded-earth .file-table .table-row-cell:selected,
+.theme-bearded-earth .file-table .table-row-cell:selected .table-cell {
+    @apply bg-lime-800 text-fill-white;
+}
+
+.theme-bearded-monokai .header,
+.theme-bearded-monokai .navigation-bar,
+.theme-bearded-monokai .action-bar,
+.theme-bearded-monokai .settings-header,
+.theme-bearded-monokai .settings-form,
+.theme-bearded-monokai .status-bar {
+    @apply bg-zinc-800 border-lime-700;
+}
+
+.theme-bearded-monokai .main-tabs,
+.theme-bearded-monokai .settings-tabs {
+    @apply bg-zinc-900;
+}
+
+.theme-bearded-monokai .toolbar-button,
+.theme-bearded-monokai .primary-button {
+    @apply bg-lime-700 text-fill-lime-50;
+}
+
+.theme-bearded-monokai .settings-title,
+.theme-bearded-monokai .settings-description,
+.theme-bearded-monokai .status-text {
+    @apply text-fill-yellow-100;
+}
+
+.theme-bearded-monokai .file-table {
+    @apply bg-zinc-900 border-lime-700;
+}
+
+.theme-bearded-monokai .file-table .column-header,
+.theme-bearded-monokai .file-table .column-header-background,
+.theme-bearded-monokai .file-table .filler {
+    @apply bg-lime-900;
+}
+
+.theme-bearded-monokai .file-table .column-header .label,
+.theme-bearded-monokai .file-table .table-cell {
+    @apply text-fill-yellow-50;
+}
+
+.theme-bearded-monokai .file-table .table-row-cell,
+.theme-bearded-monokai .file-table .table-cell {
+    @apply bg-zinc-900;
+}
+
+.theme-bearded-monokai .file-table .table-row-cell:odd,
+.theme-bearded-monokai .file-table .table-row-cell:odd .table-cell {
+    @apply bg-zinc-800;
+}
+
+.theme-bearded-monokai .file-table .table-row-cell:selected,
+.theme-bearded-monokai .file-table .table-row-cell:selected .table-cell {
+    @apply bg-lime-800 text-fill-white;
+}
+
+.theme-bearded-ruby .header,
+.theme-bearded-ruby .navigation-bar,
+.theme-bearded-ruby .action-bar,
+.theme-bearded-ruby .settings-header,
+.theme-bearded-ruby .settings-form,
+.theme-bearded-ruby .status-bar {
+    @apply bg-zinc-800 border-rose-700;
+}
+
+.theme-bearded-ruby .main-tabs,
+.theme-bearded-ruby .settings-tabs {
+    @apply bg-zinc-900;
+}
+
+.theme-bearded-ruby .toolbar-button,
+.theme-bearded-ruby .primary-button {
+    @apply bg-rose-700 text-fill-rose-50;
+}
+
+.theme-bearded-ruby .settings-title,
+.theme-bearded-ruby .settings-description,
+.theme-bearded-ruby .status-text {
+    @apply text-fill-rose-100;
+}
+
+.theme-bearded-ruby .file-table {
+    @apply bg-zinc-900 border-rose-700;
+}
+
+.theme-bearded-ruby .file-table .column-header,
+.theme-bearded-ruby .file-table .column-header-background,
+.theme-bearded-ruby .file-table .filler {
+    @apply bg-rose-900;
+}
+
+.theme-bearded-ruby .file-table .column-header .label,
+.theme-bearded-ruby .file-table .table-cell {
+    @apply text-fill-rose-50;
+}
+
+.theme-bearded-ruby .file-table .table-row-cell,
+.theme-bearded-ruby .file-table .table-cell {
+    @apply bg-zinc-900;
+}
+
+.theme-bearded-ruby .file-table .table-row-cell:odd,
+.theme-bearded-ruby .file-table .table-row-cell:odd .table-cell {
+    @apply bg-zinc-800;
+}
+
+.theme-bearded-ruby .file-table .table-row-cell:selected,
+.theme-bearded-ruby .file-table .table-row-cell:selected .table-cell {
+    @apply bg-rose-800 text-fill-white;
+}
+
+.theme-bearded-gold .header,
+.theme-bearded-gold .navigation-bar,
+.theme-bearded-gold .action-bar,
+.theme-bearded-gold .settings-header,
+.theme-bearded-gold .settings-form,
+.theme-bearded-gold .status-bar {
+    @apply bg-neutral-800 border-yellow-700;
+}
+
+.theme-bearded-gold .main-tabs,
+.theme-bearded-gold .settings-tabs {
+    @apply bg-neutral-900;
+}
+
+.theme-bearded-gold .toolbar-button,
+.theme-bearded-gold .primary-button {
+    @apply bg-yellow-700 text-fill-yellow-50;
+}
+
+.theme-bearded-gold .settings-title,
+.theme-bearded-gold .settings-description,
+.theme-bearded-gold .status-text {
+    @apply text-fill-yellow-100;
+}
+
+.theme-bearded-gold .file-table {
+    @apply bg-neutral-900 border-yellow-700;
+}
+
+.theme-bearded-gold .file-table .column-header,
+.theme-bearded-gold .file-table .column-header-background,
+.theme-bearded-gold .file-table .filler {
+    @apply bg-yellow-900;
+}
+
+.theme-bearded-gold .file-table .column-header .label,
+.theme-bearded-gold .file-table .table-cell {
+    @apply text-fill-yellow-50;
+}
+
+.theme-bearded-gold .file-table .table-row-cell,
+.theme-bearded-gold .file-table .table-cell {
+    @apply bg-neutral-900;
+}
+
+.theme-bearded-gold .file-table .table-row-cell:odd,
+.theme-bearded-gold .file-table .table-row-cell:odd .table-cell {
+    @apply bg-neutral-800;
+}
+
+.theme-bearded-gold .file-table .table-row-cell:selected,
+.theme-bearded-gold .file-table .table-row-cell:selected .table-cell {
+    @apply bg-yellow-800 text-fill-white;
+}
+
+.theme-bearded-oled .header,
+.theme-bearded-oled .navigation-bar,
+.theme-bearded-oled .action-bar,
+.theme-bearded-oled .settings-header,
+.theme-bearded-oled .settings-form,
+.theme-bearded-oled .status-bar {
+    @apply bg-black border-zinc-700;
+}
+
+.theme-bearded-oled .main-tabs,
+.theme-bearded-oled .settings-tabs {
+    @apply bg-black;
+}
+
+.theme-bearded-oled .toolbar-button,
+.theme-bearded-oled .primary-button {
+    @apply bg-zinc-800 text-fill-zinc-50;
+}
+
+.theme-bearded-oled .settings-title,
+.theme-bearded-oled .settings-description,
+.theme-bearded-oled .status-text {
+    @apply text-fill-zinc-100;
+}
+
+.theme-bearded-oled .file-table {
+    @apply bg-black border-zinc-700;
+}
+
+.theme-bearded-oled .file-table .column-header,
+.theme-bearded-oled .file-table .column-header-background,
+.theme-bearded-oled .file-table .filler {
+    @apply bg-zinc-900;
+}
+
+.theme-bearded-oled .file-table .column-header .label,
+.theme-bearded-oled .file-table .table-cell {
+    @apply text-fill-zinc-50;
+}
+
+.theme-bearded-oled .file-table .table-row-cell,
+.theme-bearded-oled .file-table .table-cell {
+    @apply bg-black;
+}
+
+.theme-bearded-oled .file-table .table-row-cell:odd,
+.theme-bearded-oled .file-table .table-row-cell:odd .table-cell {
+    @apply bg-zinc-900;
+}
+
+.theme-bearded-oled .file-table .table-row-cell:selected,
+.theme-bearded-oled .file-table .table-row-cell:selected .table-cell {
+    @apply bg-zinc-700 text-fill-white;
 }
