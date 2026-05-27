@@ -10,6 +10,7 @@ import java.util.Properties;
 public class SettingsManager {
 
     private static final String LAST_DIRECTORY = "lastDirectory";
+    private static final String THEME_COLOR = "themeColor";
     private final Path settingsPath = Path.of(System.getProperty("user.home"), ".file-manager.properties");
     private final Properties properties = new Properties();
 
@@ -30,6 +31,16 @@ public class SettingsManager {
     public void setLastDirectory(Path directory) {
         if (directory != null) {
             properties.setProperty(LAST_DIRECTORY, directory.toString());
+        }
+    }
+
+    public String getThemeColor() {
+        return properties.getProperty(THEME_COLOR, "Серый");
+    }
+
+    public void setThemeColor(String themeColor) {
+        if (themeColor != null && !themeColor.isBlank()) {
+            properties.setProperty(THEME_COLOR, themeColor);
         }
     }
 

@@ -4,6 +4,30 @@
     @apply bg-gray-50;
 }
 
+.theme-gray {
+    @apply bg-gray-50;
+}
+
+.theme-blue {
+    @apply bg-blue-50;
+}
+
+.theme-emerald {
+    @apply bg-emerald-50;
+}
+
+.theme-violet {
+    @apply bg-violet-50;
+}
+
+.theme-rose {
+    @apply bg-rose-50;
+}
+
+.theme-amber {
+    @apply bg-amber-50;
+}
+
 .header {
     @apply p-4 bg-gray-100 border border-gray-300 rounded-md;
 }
@@ -66,4 +90,125 @@
 
 .settings-form {
     @apply p-4 bg-gray-100 border border-gray-200;
+}
+
+.settings-tabs {
+    @apply bg-gray-50;
+}
+
+.theme-gray .header,
+.theme-gray .navigation-bar,
+.theme-gray .action-bar,
+.theme-gray .settings-header,
+.theme-gray .settings-form,
+.theme-gray .status-bar {
+    @apply bg-gray-100 border-gray-300;
+}
+
+.theme-gray .main-tabs,
+.theme-gray .settings-tabs {
+    @apply bg-gray-50;
+}
+
+.theme-gray .toolbar-button {
+    @apply bg-gray-200 text-fill-gray-900;
+}
+
+.theme-gray .primary-button {
+    @apply bg-blue-100 text-fill-blue-900;
+}
+
+.theme-blue .header,
+.theme-blue .navigation-bar,
+.theme-blue .action-bar,
+.theme-blue .settings-header,
+.theme-blue .settings-form,
+.theme-blue .status-bar {
+    @apply bg-blue-100 border-blue-300;
+}
+
+.theme-blue .main-tabs,
+.theme-blue .settings-tabs {
+    @apply bg-blue-50;
+}
+
+.theme-blue .toolbar-button,
+.theme-blue .primary-button {
+    @apply bg-blue-200 text-fill-blue-900;
+}
+
+.theme-emerald .header,
+.theme-emerald .navigation-bar,
+.theme-emerald .action-bar,
+.theme-emerald .settings-header,
+.theme-emerald .settings-form,
+.theme-emerald .status-bar {
+    @apply bg-emerald-100 border-emerald-300;
+}
+
+.theme-emerald .main-tabs,
+.theme-emerald .settings-tabs {
+    @apply bg-emerald-50;
+}
+
+.theme-emerald .toolbar-button,
+.theme-emerald .primary-button {
+    @apply bg-emerald-200 text-fill-emerald-900;
+}
+
+.theme-violet .header,
+.theme-violet .navigation-bar,
+.theme-violet .action-bar,
+.theme-violet .settings-header,
+.theme-violet .settings-form,
+.theme-violet .status-bar {
+    @apply bg-violet-100 border-violet-300;
+}
+
+.theme-violet .main-tabs,
+.theme-violet .settings-tabs {
+    @apply bg-violet-50;
+}
+
+.theme-violet .toolbar-button,
+.theme-violet .primary-button {
+    @apply bg-violet-200 text-fill-violet-900;
+}
+
+.theme-rose .header,
+.theme-rose .navigation-bar,
+.theme-rose .action-bar,
+.theme-rose .settings-header,
+.theme-rose .settings-form,
+.theme-rose .status-bar {
+    @apply bg-rose-100 border-rose-300;
+}
+
+.theme-rose .main-tabs,
+.theme-rose .settings-tabs {
+    @apply bg-rose-50;
+}
+
+.theme-rose .toolbar-button,
+.theme-rose .primary-button {
+    @apply bg-rose-200 text-fill-rose-900;
+}
+
+.theme-amber .header,
+.theme-amber .navigation-bar,
+.theme-amber .action-bar,
+.theme-amber .settings-header,
+.theme-amber .settings-form,
+.theme-amber .status-bar {
+    @apply bg-amber-100 border-amber-300;
+}
+
+.theme-amber .main-tabs,
+.theme-amber .settings-tabs {
+    @apply bg-amber-50;
+}
+
+.theme-amber .toolbar-button,
+.theme-amber .primary-button {
+    @apply bg-amber-200 text-fill-amber-900;
 }

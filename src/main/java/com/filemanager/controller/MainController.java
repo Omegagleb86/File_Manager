@@ -21,6 +21,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
 
@@ -28,9 +29,13 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.format.DateTimeFormatter;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class MainController {
+
+    private static final String DEFAULT_THEME_COLOR = "Серый";
 
     private final FileManagerService fileManagerService = new FileManagerService();
     private final SearchService searchService = new SearchService();
@@ -40,9 +45,13 @@ public class MainController {
     private final SvgIconFactory svgIconFactory = new SvgIconFactory();
     private final ObservableList<FileTableModel> visibleItems = FXCollections.observableArrayList();
     private final ObservableList<IconRule> iconRules = FXCollections.observableArrayList();
+    private final Map<String, String> themeClasses = createThemeClasses();
 
     private NavigationService navigationService;
     private List<FileTableModel> directoryItems = List.of();
+
+    @FXML
+    private BorderPane appRoot;
 
     @FXML
     private Button backButton;
@@ -111,10 +120,17 @@ public class MainController {
     private Label settingsStatusLabel;
 
     @FXML
+    private ComboBox<String> themeColorCombo;
+
+    @FXML
+    private Label customizationStatusLabel;
+
+    @FXML
     public void initialize() {
         navigationService = new NavigationService(settingsManager.getLastDirectory());
         configureTable();
         configureSettings();
+        configureCustomization();
         configureEvents();
         refreshDirectory();
     }
@@ -147,6 +163,15 @@ public class MainController {
         ruleKindCombo.getSelectionModel().select("extension");
 
         reloadIconRules();
+    }
+
+    private void configureCustomization() {
+        themeColorCombo.setItems(FXCollections.observableArrayList(themeClasses.keySet()));
+
+        String savedTheme = settingsManager.getThemeColor();
+        String selectedTheme = themeClasses.containsKey(savedTheme) ? savedTheme : DEFAULT_THEME_COLOR;
+        themeColorCombo.getSelectionModel().select(selectedTheme);
+        applyThemeClass(selectedTheme);
     }
 
     private <T> TableCell<T, String> svgCell(double size) {
@@ -341,9 +366,39 @@ public class MainController {
         }
     }
 
+    @FXML
+    private void applyThemeColor() {
+        String selectedTheme = themeColorCombo.getValue();
+        if (selectedTheme == null || selectedTheme.isBlank()) {
+            return;
+        }
+
+        applyThemeClass(selectedTheme);
+        settingsManager.setThemeColor(selectedTheme);
+        settingsManager.save();
+        customizationStatusLabel.setText("Тема применена: " + selectedTheme);
+    }
+
     private void reloadIconRules() {
         iconRules.setAll(iconSettingsService.getRules());
         iconRuleTable.setItems(iconRules);
+    }
+
+    private void applyThemeClass(String selectedTheme) {
+        String themeClass = themeClasses.getOrDefault(selectedTheme, themeClasses.get(DEFAULT_THEME_COLOR));
+        appRoot.getStyleClass().removeIf(styleClass -> styleClass.startsWith("theme-"));
+        appRoot.getStyleClass().add(themeClass);
+    }
+
+    private Map<String, String> createThemeClasses() {
+        Map<String, String> themes = new LinkedHashMap<>();
+        themes.put("Серый", "theme-gray");
+        themes.put("Синий", "theme-blue");
+        themes.put("Зелёный", "theme-emerald");
+        themes.put("Фиолетовый", "theme-violet");
+        themes.put("Розовый", "theme-rose");
+        themes.put("Янтарный", "theme-amber");
+        return themes;
     }
 
     private void openPathFromField() {

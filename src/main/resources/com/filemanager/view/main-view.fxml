@@ -15,6 +15,7 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.filemanager.controller.MainController"
+            fx:id="appRoot"
             styleClass="app-root">
 
     <center>
@@ -66,41 +67,58 @@
             </Tab>
 
             <Tab text="Настройки">
-                <BorderPane>
-                    <top>
-                        <VBox spacing="8" styleClass="settings-header">
-                            <Label text="Иконки файлов" styleClass="settings-title"/>
-                            <Label text="Правила применяются по имени, части имени или расширению. Для файлов с tailwind в названии всегда выбирается Tailwind SVG." styleClass="settings-description"/>
-                        </VBox>
-                    </top>
+                <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="settings-tabs">
+                    <Tab text="Иконки">
+                        <BorderPane>
+                            <top>
+                                <VBox spacing="8" styleClass="settings-header">
+                                    <Label text="Иконки файлов" styleClass="settings-title"/>
+                                    <Label text="Правила применяются по имени, части имени или расширению. Для файлов с tailwind в названии всегда выбирается Tailwind SVG." styleClass="settings-description"/>
+                                </VBox>
+                            </top>
 
-                    <center>
-                        <TableView fx:id="iconRuleTable" styleClass="file-table">
-                            <columns>
-                                <TableColumn fx:id="iconPreviewColumn" text="" prefWidth="48"/>
-                                <TableColumn fx:id="ruleKindColumn" text="Тип правила" prefWidth="150"/>
-                                <TableColumn fx:id="rulePatternColumn" text="Значение" prefWidth="180"/>
-                                <TableColumn fx:id="ruleIconColumn" text="Иконка" prefWidth="460"/>
-                                <TableColumn fx:id="ruleSourceColumn" text="Источник" prefWidth="120"/>
-                            </columns>
-                        </TableView>
-                    </center>
+                            <center>
+                                <TableView fx:id="iconRuleTable" styleClass="file-table">
+                                    <columns>
+                                        <TableColumn fx:id="iconPreviewColumn" text="" prefWidth="48"/>
+                                        <TableColumn fx:id="ruleKindColumn" text="Тип правила" prefWidth="150"/>
+                                        <TableColumn fx:id="rulePatternColumn" text="Значение" prefWidth="180"/>
+                                        <TableColumn fx:id="ruleIconColumn" text="Иконка" prefWidth="460"/>
+                                        <TableColumn fx:id="ruleSourceColumn" text="Источник" prefWidth="120"/>
+                                    </columns>
+                                </TableView>
+                            </center>
 
-                    <bottom>
-                        <VBox spacing="8" styleClass="settings-form">
+                            <bottom>
+                                <VBox spacing="8" styleClass="settings-form">
+                                    <HBox spacing="8">
+                                        <ComboBox fx:id="ruleKindCombo" prefWidth="170"/>
+                                        <TextField fx:id="rulePatternField" HBox.hgrow="ALWAYS" promptText="Например: java, README.md, tailwind"/>
+                                        <TextField fx:id="ruleIconField" HBox.hgrow="ALWAYS" promptText="Путь к выбранной SVG-иконке"/>
+                                    </HBox>
+                                    <HBox spacing="8">
+                                        <Button text="Выбрать внешнюю SVG" onAction="#chooseExternalIcon" styleClass="toolbar-button"/>
+                                        <Button text="Добавить правило" onAction="#addIconRule" styleClass="primary-button"/>
+                                        <Label fx:id="settingsStatusLabel" text="Готово" styleClass="status-text"/>
+                                    </HBox>
+                                </VBox>
+                            </bottom>
+                        </BorderPane>
+                    </Tab>
+
+                    <Tab text="Кастомизация">
+                        <VBox spacing="12" styleClass="settings-form">
+                            <VBox spacing="8" styleClass="settings-header">
+                                <Label text="Цветовая тема" styleClass="settings-title"/>
+                                <Label text="Выберите базовый цвет. Фон, панели, кнопки и связанные элементы изменятся через Tailwind-классы." styleClass="settings-description"/>
+                            </VBox>
                             <HBox spacing="8">
-                                <ComboBox fx:id="ruleKindCombo" prefWidth="170"/>
-                                <TextField fx:id="rulePatternField" HBox.hgrow="ALWAYS" promptText="Например: java, README.md, tailwind"/>
-                                <TextField fx:id="ruleIconField" HBox.hgrow="ALWAYS" promptText="Путь к выбранной SVG-иконке"/>
-                            </HBox>
-                            <HBox spacing="8">
-                                <Button text="Выбрать внешнюю SVG" onAction="#chooseExternalIcon" styleClass="toolbar-button"/>
-                                <Button text="Добавить правило" onAction="#addIconRule" styleClass="primary-button"/>
-                                <Label fx:id="settingsStatusLabel" text="Готово" styleClass="status-text"/>
+                                <ComboBox fx:id="themeColorCombo" prefWidth="220" onAction="#applyThemeColor"/>
+                                <Label fx:id="customizationStatusLabel" text="Готово" styleClass="status-text"/>
                             </HBox>
                         </VBox>
-                    </bottom>
-                </BorderPane>
+                    </Tab>
+                </TabPane>
             </Tab>
         </TabPane>
     </center>
